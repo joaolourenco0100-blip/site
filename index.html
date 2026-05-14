@@ -1,0 +1,3774 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>UFCD 0802 · PCTech Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS — DEEP RED / DARK EDITORIAL
+   Referência: corecrew.org
+═══════════════════════════════════════════════ */
+:root{
+  --bg:#06070a;
+  --surface:#0e0f12;
+  --surface2:#161820;
+  --border:#1e2028;
+  --border2:#282b36;
+  --text:#f2f3f7;
+  --text2:#8a8fa8;
+  --text3:#4a4f63;
+
+  /* vermelho principal */
+  --accent:#e8192c;
+  --accent-dim:rgba(232,25,44,.12);
+  --accent-soft:rgba(232,25,44,.12);
+  --accent-glow:rgba(232,25,44,.25);
+
+  /* apoios */
+  --green:#22c55e;--green-soft:rgba(34,197,94,.1);
+  --orange:#f97316;--orange-soft:rgba(249,115,22,.1);
+  --red:#e8192c;--red-soft:rgba(232,25,44,.12);
+  --yellow:#facc15;
+
+  --font:'Inter',sans-serif;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+
+  --radius:8px;
+  --radius-lg:14px;
+  --shadow:0 1px 4px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 4px 20px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.4);
+  --shadow-red:0 0 40px rgba(232,25,44,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:14px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── GRAIN OVERLAY ─────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity:.028;
+}
+
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+#sidebar{
+  position:fixed;left:0;top:0;height:100vh;width:220px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;
+}
+
+.sidebar-logo{
+  padding:24px 20px 18px;
+  border-bottom:1px solid var(--border);
+}
+.logo-badge{
+  font-family:var(--font-mono);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--accent-dim);
+  border:1px solid rgba(232,25,44,.25);
+  padding:3px 10px;border-radius:20px;
+  display:inline-block;margin-bottom:10px;
+}
+.sidebar-logo h1{
+  font-family:var(--font-display);
+  font-size:28px;
+  letter-spacing:1px;
+  color:var(--text);
+  line-height:1;
+}
+.sidebar-logo p{
+  font-size:11px;color:var(--text3);margin-top:4px;
+  font-family:var(--font-mono);letter-spacing:.3px;
+}
+
+.nav-divider{height:1px;background:var(--border);margin:6px 0}
+.nav-section{
+  padding:10px 20px 4px;
+  font-family:var(--font-mono);
+  font-size:9px;color:var(--text3);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px;
+  cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--text2);
+  text-decoration:none;
+  transition:.15s;
+  margin:1px 8px;
+  border-radius:6px;
+  position:relative;
+}
+.nav-item:hover{color:var(--text);background:var(--surface2)}
+.nav-item.active{
+  color:#fff;
+  background:rgba(232,25,44,.1);
+  font-weight:600;
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;
+  transform:translateY(-50%);
+  height:20px;width:2px;
+  background:var(--accent);
+  border-radius:0 2px 2px 0;
+}
+.nav-item .ni{
+  font-family:var(--font-mono);font-size:9px;font-weight:700;
+  width:24px;height:18px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface2);
+  color:var(--text3);
+  border-radius:4px;
+  letter-spacing:.5px;
+  flex-shrink:0;
+  border:1px solid var(--border);
+}
+.nav-item.active .ni{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sidebar-footer{
+  margin-top:auto;
+  padding:14px 20px;
+  border-top:1px solid var(--border);
+  font-size:10px;color:var(--text3);
+  font-family:var(--font-mono);
+  line-height:1.7;
+}
+
+/* ══════════════════════════════════════
+   MAIN / TOPBAR
+══════════════════════════════════════ */
+#main{margin-left:220px;min-height:100vh}
+.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);
+}
+.topbar-title{font-size:13px;color:var(--text);font-weight:600;letter-spacing:.3px}
+.topbar-date{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+
+/* ══════════════════════════════════════
+   PAGES — STAGGERED REVEAL
+══════════════════════════════════════ */
+.page{display:none;padding:28px 28px 80px;animation:pageIn .35s cubic-bezier(.22,1,.36,1)}
+.page.active{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── PAGE HEADER ── */
+.ph{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.ph-tag{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--accent);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.ph h2{
+  font-family:var(--font-display);
+  font-size:42px;letter-spacing:1px;
+  color:var(--text);line-height:1;
+}
+.ph p{color:var(--text2);margin-top:6px;font-size:13px;max-width:540px}
+
+/* ══════════════════════════════════════
+   CARDS — MINIMAL DARK
+══════════════════════════════════════ */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.card:hover{border-color:var(--border2)}
+.ch{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.ch h3{font-size:14px;color:var(--text);font-weight:700;letter-spacing:.2px}
+.ci{font-size:16px}
+.ctag{
+  font-size:9px;font-family:var(--font-mono);
+  padding:2px 9px;border-radius:20px;margin-left:auto;
+  background:var(--accent-dim);color:var(--accent);
+  border:1px solid rgba(232,25,44,.2);
+  letter-spacing:.8px;text-transform:uppercase;
+}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* ── TABLE ── */
+.tt{width:100%;border-collapse:collapse;font-size:12.5px}
+.tt th{
+  background:var(--surface2);color:var(--text2);
+  padding:8px 12px;text-align:left;
+  font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+  font-family:var(--font-mono);
+}
+.tt td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.tt tr:last-child td{border-bottom:none}
+.tt tr:hover td{background:var(--surface2)}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.tli{position:relative;margin-bottom:16px}
+.tli::before{content:'';position:absolute;left:-24px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tli-year{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:2px;font-weight:600}
+.tli p{font-size:13px;color:var(--text)}
+
+/* ── HISTORY EDITORIAL ── */
+.hist-intro{padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--border)}
+.hist-intro-grid{display:grid;grid-template-columns:1fr 280px;gap:0}
+.hist-intro-grid > div:first-child{padding:30px 32px}
+.hist-intro-stats{display:grid;grid-template-columns:1fr 1fr;background:rgba(232,25,44,.03);border-left:1px solid var(--border);padding:0}
+.hist-stat-block{padding:22px 18px;border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.hist-stat-block:nth-child(2n){border-right:none}
+.hist-stat-block:nth-last-child(-n+2){border-bottom:none}
+.hist-stat-num{font-family:var(--font-display);font-size:32px;color:var(--accent);line-height:1}
+.hist-stat-cap{font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;font-family:var(--font-mono)}
+.hist-eyebrow{font-family:var(--font-mono);font-size:9.5px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.hist-h3{font-family:var(--font-display);font-size:28px;letter-spacing:.5px;color:var(--text);font-weight:400;margin-bottom:12px;line-height:1.2}
+.hist-p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:11px}
+.hist-p strong{color:var(--text);font-weight:600}
+.hist-p:last-child{margin-bottom:0}
+
+.hist-section-label{display:flex;align-items:center;gap:14px;margin:30px 0 18px}
+.hist-section-label span{
+  font-family:var(--font-mono);font-size:9.5px;
+  color:var(--text3);letter-spacing:2px;
+  text-transform:uppercase;flex-shrink:0;
+}
+.hist-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.hist-eras{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hist-era{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  position:relative;overflow:hidden;
+  transition:.2s;
+}
+.hist-era:hover{
+  border-color:rgba(232,25,44,.3);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+.hist-era::before{
+  content:'';position:absolute;top:0;left:0;
+  height:2px;width:48px;
+  background:var(--et,var(--accent));
+}
+.hist-era-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hist-era-period{font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:.8px}
+.hist-era-tag{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--et);
+  background:color-mix(in srgb,var(--et) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--et) 30%,transparent);
+  padding:3px 9px;border-radius:20px;font-weight:600;
+}
+.hist-era-title{font-size:16px;color:var(--text);font-weight:700;margin-bottom:9px;letter-spacing:-.3px}
+.hist-era-text{font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:14px}
+.hist-era-text strong{color:var(--text);font-weight:600}
+.hist-era-keys{display:flex;flex-direction:column;gap:5px;border-top:1px dashed var(--border);padding-top:11px}
+.hist-era-keys span{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.hist-era-keys strong{color:var(--text2);font-weight:600;margin-right:4px}
+
+.hist-figs{display:flex;flex-direction:column;gap:10px}
+.hist-fig{padding:11px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;border-left:3px solid var(--accent)}
+.hist-fig strong{display:block;font-size:13px;color:var(--text);font-weight:600;margin-bottom:3px}
+.hist-fig span{font-size:12px;color:var(--text2);line-height:1.55}
+
+@media (max-width:980px){.hist-intro-grid{grid-template-columns:1fr}.hist-eras{grid-template-columns:1fr}}
+
+/* ── SO PAGE ── */
+.so-intro{padding:0;overflow:hidden}
+.so-intro-grid{display:grid;grid-template-columns:1fr 320px;gap:0}
+.so-intro-grid > div:first-child{padding:30px 32px}
+.so-arch-diagram{
+  background:rgba(232,25,44,.03);
+  padding:24px;
+  display:flex;flex-direction:column;
+  justify-content:center;gap:8px;
+  border-left:1px solid var(--border);
+}
+.so-arch-layer{
+  padding:12px 16px;border-radius:7px;
+  font-family:var(--font-mono);font-size:13px;font-weight:600;
+  color:#fff;text-align:center;letter-spacing:.3px;line-height:1.3;
+  border:1px solid rgba(255,255,255,.07);
+}
+.so-arch-layer span{display:block;font-size:9.5px;font-weight:400;opacity:.7;margin-top:3px;letter-spacing:.5px}
+.so-arch-app{background:linear-gradient(135deg,#9333ea,#7c3aed)}
+.so-arch-shell{background:linear-gradient(135deg,#0ea5e9,#0284c7)}
+.so-arch-kernel{background:linear-gradient(135deg,#e8192c,#b91c1c)}
+.so-arch-hw{background:linear-gradient(135deg,#374151,#1f2937)}
+
+.so-funcs{margin-bottom:8px}
+.so-func{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 20px;
+  transition:.2s;position:relative;
+}
+.so-func:hover{border-color:rgba(232,25,44,.3);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.so-func-num{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--accent);background:var(--accent-dim);
+  padding:3px 9px;border-radius:20px;
+  display:inline-block;margin-bottom:10px;
+  font-weight:700;letter-spacing:1px;
+  border:1px solid rgba(232,25,44,.2);
+}
+.so-func-title{font-size:14px;color:var(--text);font-weight:700;margin-bottom:7px}
+.so-func p{font-size:12px;color:var(--text2);line-height:1.6}
+.so-func p strong{color:var(--text);font-weight:600}
+
+.so-families{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.so-family{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 22px 18px;display:flex;flex-direction:column}
+.so-family-head{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.so-family-name{font-family:var(--font-display);font-size:26px;letter-spacing:.5px;color:var(--text);line-height:1}
+.so-family-vendor{font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:4px;letter-spacing:.5px}
+.so-family-p{font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:14px;flex-grow:1}
+.so-family-p strong{color:var(--text);font-weight:600}
+.so-family-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.so-family-grid > div{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:7px 10px}
+.so-family-grid strong{display:block;font-family:var(--font-mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.so-family-grid span{font-size:11.5px;color:var(--text);font-weight:500}
+.so-family-pros{
+  font-size:11.5px;color:var(--text2);line-height:1.55;
+  background:rgba(232,25,44,.05);
+  border-left:2px solid var(--accent);
+  padding:8px 11px;border-radius:0 5px 5px 0;
+}
+.so-family-pros strong{color:var(--text);font-weight:600}
+
+.so-steps{display:flex;flex-direction:column;gap:10px}
+.so-step{
+  display:grid;grid-template-columns:60px 1fr;gap:14px;
+  align-items:start;padding:14px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;transition:.2s;
+}
+.so-step:hover{border-color:rgba(232,25,44,.25);background:rgba(232,25,44,.03)}
+.so-step-num{
+  font-family:var(--font-display);font-size:22px;
+  color:var(--accent);
+  background:var(--surface);
+  border:1px solid var(--border);
+  height:46px;width:46px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:8px;letter-spacing:.5px;
+}
+.so-step-title{font-size:13.5px;color:var(--text);font-weight:700;margin-bottom:5px}
+.so-step-body p{font-size:12.5px;color:var(--text2);line-height:1.6}
+.so-step-body strong{color:var(--text);font-weight:600}
+
+.cli-table td:first-child{width:38%}
+.cli-table code{
+  background:var(--surface2);border:1px solid var(--border);
+  padding:2px 7px;border-radius:4px;
+  font-family:var(--font-mono);font-size:11px;color:var(--accent);
+}
+
+/* SO req tabs */
+.so-req-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:0}
+.so-req-tab{
+  background:transparent;color:var(--text2);border:none;
+  border-bottom:2px solid transparent;
+  padding:8px 14px;font-size:12px;
+  font-family:var(--font);font-weight:500;
+  cursor:pointer;transition:.15s;
+  margin-bottom:-1px;border-radius:0;letter-spacing:.1px;
+}
+.so-req-tab:hover{color:var(--text);background:rgba(232,25,44,.04)}
+.so-req-tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.so-sec{margin-top:14px}
+.so-sec-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;border-top:2px solid var(--accent)}
+.so-sec-num{font-family:var(--font-mono);font-size:10px;color:var(--accent);font-weight:700;letter-spacing:1px;margin-bottom:7px}
+.so-sec-title{font-size:13.5px;color:var(--text);font-weight:700;margin-bottom:5px}
+.so-sec-item p{font-size:12px;color:var(--text2);line-height:1.55}
+
+@media (max-width:980px){.so-intro-grid,.so-families{grid-template-columns:1fr}}
+
+/* ── STAT BARS ── */
+.sb{margin-bottom:10px}
+.sb-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:var(--text2)}
+.sb-label span:last-child{font-family:var(--font-mono);color:var(--accent);font-size:10.5px}
+.sb-track{background:var(--surface2);border-radius:3px;height:5px;overflow:hidden;border:1px solid var(--border)}
+.sb-fill{height:100%;border-radius:3px;background:var(--accent)}
+
+/* ── CALLOUT ── */
+.co{border-left:2px solid var(--accent);background:var(--accent-dim);padding:12px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;color:var(--text)}
+.co.w{border-left-color:var(--orange);background:var(--orange-soft)}
+.co.d{border-left-color:var(--red);background:var(--red-soft)}
+.co strong{color:var(--text)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.15s;font-family:var(--font)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c41020}
+.btn-outline{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--surface2)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#15803d}
+
+/* ── HERO (inner pages) ── */
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.hero h2{font-family:var(--font-display);font-size:32px;letter-spacing:.5px;color:var(--text)}
+.hero p{color:var(--text2);font-size:13px;margin-top:6px;max-width:480px}
+.hero-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* ── DASH CARDS ── */
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+*{cursor:none!important}
+.cursor-dot{
+  width:8px;height:8px;
+  background:var(--accent);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:transform .08s ease,background .2s;
+  mix-blend-mode:normal;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid rgba(232,25,44,.6);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width .25s ease,height .25s ease,border-color .25s,transform .12s ease;
+}
+.cursor-ring.hover{
+  width:56px;height:56px;
+  border-color:rgba(232,25,44,.9);
+}
+
+/* ═══════════════════════════════════════
+   HOME HERO — CORECREW STYLE
+═══════════════════════════════════════ */
+.home-hero{
+  position:relative;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  margin-bottom:24px;
+  background:#06070a;
+  border:1px solid var(--border);
+  min-height:420px;
+  display:flex;flex-direction:column;
+}
+/* Geodesic sphere canvas */
+#hero-sphere{
+  position:absolute;
+  right:-60px;top:-40px;
+  width:520px;height:520px;
+  opacity:0.55;
+  pointer-events:none;
+}
+/* red ambient blob */
+.home-hero::before{
+  content:'';
+  position:absolute;
+  left:-80px;top:50%;transform:translateY(-50%);
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(232,25,44,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.home-hero-inner{
+  padding:52px 52px 36px;
+  position:relative;z-index:2;
+  flex:1;
+}
+.home-hero-eyebrow{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--accent);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:24px;
+  opacity:0;animation:fadeSlideUp .6s .1s forwards;
+}
+.home-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+  animation:dotPulse 2s infinite;
+}
+@keyframes dotPulse{
+  0%,100%{opacity:1;box-shadow:0 0 10px var(--accent)}
+  50%{opacity:.4;box-shadow:0 0 4px var(--accent)}
+}
+
+/* Title with character-by-character reveal */
+.home-hero-title{
+  font-family:var(--font-display);
+  font-size:82px;
+  color:#fff;
+  line-height:.92;
+  letter-spacing:1px;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.hero-word{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:bottom;
+  margin-right:0.18em;
+}
+.hero-word-inner{
+  display:inline-block;
+  transform:translateY(100%);
+  animation:wordReveal .7s cubic-bezier(.22,1,.36,1) forwards;
+}
+.hero-word:nth-child(1) .hero-word-inner{animation-delay:.25s}
+.hero-word:nth-child(2) .hero-word-inner{animation-delay:.45s}
+@keyframes wordReveal{
+  to{transform:translateY(0)}
+}
+
+.home-hero-gradient{
+  display:block;
+  background:linear-gradient(90deg,#e8192c,#ff4d5e,#e8192c);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:gradientShift 3s linear infinite;
+  overflow:hidden;
+  position:relative;
+}
+/* Glitch effect on gradient text */
+.home-hero-gradient::before{
+  content:attr(data-text);
+  position:absolute;left:2px;top:0;
+  background:linear-gradient(90deg,#ff3a3a,#ff6b6b);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  clip-path:polygon(0 30%,100% 30%,100% 50%,0 50%);
+  animation:glitch1 4s 2s infinite;
+  opacity:0;
+}
+.home-hero-gradient::after{
+  content:attr(data-text);
+  position:absolute;left:-2px;top:0;
+  background:linear-gradient(90deg,#e8192c,#c41020);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);
+  animation:glitch2 4s 2.1s infinite;
+  opacity:0;
+}
+@keyframes glitch1{
+  0%,94%,100%{opacity:0;transform:none}
+  95%{opacity:.7;transform:translateX(-3px) skewX(-2deg)}
+  97%{opacity:.5;transform:translateX(2px)}
+}
+@keyframes glitch2{
+  0%,95%,100%{opacity:0;transform:none}
+  96%{opacity:.6;transform:translateX(3px) skewX(2deg)}
+  98%{opacity:.4;transform:translateX(-2px)}
+}
+@keyframes gradientShift{
+  0%{background-position:0% center}
+  100%{background-position:200% center}
+}
+
+.home-hero-sub{
+  font-size:14px;color:rgba(255,255,255,.38);
+  line-height:1.75;margin-bottom:36px;max-width:400px;
+  opacity:0;animation:fadeSlideUp .6s .75s forwards;
+}
+.home-hero-actions{
+  display:flex;gap:12px;flex-wrap:wrap;
+  opacity:0;animation:fadeSlideUp .5s .9s forwards;
+}
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Magnetic buttons */
+.home-btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:7px;
+  font-size:13.5px;font-weight:700;
+  cursor:none;border:none;
+  background:var(--accent);color:#fff;
+  font-family:var(--font);
+  letter-spacing:.3px;
+  position:relative;overflow:hidden;
+  transition:box-shadow .2s, background .2s;
+}
+.home-btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0);
+  transition:background .2s;
+}
+.home-btn-primary:hover::after{background:rgba(255,255,255,.08)}
+.home-btn-primary:hover{box-shadow:0 10px 30px rgba(232,25,44,.5)}
+.home-btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:7px;
+  font-size:13.5px;font-weight:700;
+  cursor:none;
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.1);
+  font-family:var(--font);
+  backdrop-filter:blur(8px);letter-spacing:.3px;
+  transition:background .2s, border-color .2s, box-shadow .2s;
+}
+.home-btn-ghost:hover{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.2);
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+
+.home-stats-row{
+  display:flex;align-items:center;
+  padding:18px 52px;
+  border-top:1px solid rgba(255,255,255,.04);
+  background:rgba(0,0,0,.4);
+  position:relative;z-index:2;
+  backdrop-filter:blur(4px);
+}
+.home-stat{padding:0 36px 0 0;display:flex;flex-direction:column;gap:3px}
+.home-stat:first-child{padding-left:0}
+.home-stat-n{
+  font-family:var(--font-display);
+  font-size:30px;color:#fff;line-height:1;letter-spacing:.5px;
+}
+.home-stat-l{font-size:9.5px;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:1px;font-family:var(--font-mono)}
+.home-stat-sep{width:1px;height:28px;background:rgba(255,255,255,.06);margin-right:36px}
+
+/* Stat counter animation */
+.stat-count{display:inline-block}
+
+/* ── PAGE TRANSITION OVERLAY ── */
+#page-transition{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  pointer-events:none;
+}
+.pt-in{animation:ptIn .35s cubic-bezier(.76,0,.24,1) forwards}
+.pt-out{animation:ptOut .35s cubic-bezier(.76,0,.24,1) .05s forwards}
+@keyframes ptIn{
+  from{transform:scaleX(0);transform-origin:left}
+  to{transform:scaleX(1);transform-origin:left}
+}
+@keyframes ptOut{
+  from{transform:scaleX(1);transform-origin:right}
+  to{transform:scaleX(0);transform-origin:right}
+}
+
+/* ── CARD HOVER — tilt ── */
+.home-card{
+  transform-style:preserve-3d;
+  transition:.3s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.home-card::after{
+  content:'';
+  position:absolute;inset:0;
+  border-radius:inherit;
+  background:radial-gradient(400px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(255,255,255,.04), transparent 40%);
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.home-card:hover::after{opacity:1}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── HOME SECTION LABEL ── */
+.home-section-label{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.home-section-label span{
+  font-family:var(--font-mono);font-size:9.5px;
+  color:var(--text3);letter-spacing:2px;
+  text-transform:uppercase;white-space:nowrap;
+}
+.home-section-line{flex:1;height:1px;background:var(--border)}
+
+/* ── HOME CARDS GRID ── */
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.home-card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  cursor:pointer;
+  transition:.2s cubic-bezier(.22,1,.36,1);
+  overflow:hidden;
+  display:flex;flex-direction:column;gap:10px;
+}
+.home-card:hover{
+  border-color:rgba(232,25,44,.25);
+  transform:translateY(-4px);
+  box-shadow:0 16px 48px rgba(0,0,0,.6),0 0 20px rgba(232,25,44,.06);
+}
+.home-card:hover .home-card-arrow{transform:translateX(4px);color:var(--text)}
+.home-card-featured{
+  background:linear-gradient(135deg,#0f0b0b,#150a0a);
+  border-color:rgba(232,25,44,.2);
+}
+.home-card-accent{position:absolute;top:0;left:0;right:0;height:2px;background:var(--ca);opacity:0.7}
+.home-card:hover .home-card-accent{opacity:1}
+.home-card-top{display:flex;align-items:center;justify-content:space-between}
+.home-card-icon{width:40px;height:40px;border-radius:10px;background:var(--cis);display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(255,255,255,.05)}
+.home-card-num{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--cis);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:18px;
+  color:var(--ci);
+  border:1px solid rgba(255,255,255,.05);
+  letter-spacing:.5px;
+}
+.home-card-tag{font-family:var(--font-mono);font-size:9.5px;color:var(--text3);letter-spacing:.5px}
+.home-card-title{font-size:14.5px;font-weight:700;color:var(--text);line-height:1.2}
+.home-card-desc{font-size:12px;color:var(--text2);line-height:1.55;flex:1}
+.home-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.home-card-badge{
+  font-size:9.5px;font-family:var(--font-mono);
+  padding:3px 10px;border-radius:20px;
+  background:var(--cbs);color:var(--cb);
+  border:1px solid rgba(255,255,255,.05);
+  letter-spacing:.5px;
+}
+.home-card-arrow{font-size:14px;color:var(--text3);transition:.2s}
+
+.dc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.dc:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.dc-icon{font-size:22px;margin-bottom:7px}
+.dc-title{font-size:14px;color:var(--text);font-weight:600}
+.dc-desc{font-size:12px;color:var(--text2);margin-top:3px}
+.dc-badge{font-size:10px;font-family:var(--font-mono);padding:2px 8px;border-radius:20px;margin-top:8px;display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(232,25,44,.2)}
+
+/* ── COMPONENT CARDS ── */
+.cc{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px;transition:.15s}
+.cc:hover{border-color:var(--accent);background:var(--surface)}
+.cc-icon{font-size:26px;margin-bottom:8px}
+.cc-title{font-size:15px;color:var(--text);font-weight:700}
+.cc-sub{font-size:10px;color:var(--accent);font-family:var(--font-mono);margin-bottom:5px;letter-spacing:.5px}
+.cc-desc{font-size:12px;color:var(--text2)}
+
+/* ── FAULTS ── */
+.fi{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.fi:hover{border-color:var(--orange)}
+.fh{display:flex;align-items:center;gap:9px}
+.ft{font-size:14px;color:var(--text);font-weight:600;flex:1}
+.fsev{font-size:9.5px;font-family:var(--font-mono);padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.sh{background:rgba(220,38,38,.12);color:#f87171;border:1px solid rgba(220,38,38,.2)}
+.sm{background:var(--orange-soft);color:var(--orange);border:1px solid rgba(234,88,12,.2)}
+.sl{background:rgba(250,204,21,.1);color:#facc15;border:1px solid rgba(250,204,21,.25)}
+.fb{margin-top:10px;display:none;border-top:1px solid var(--border);padding-top:10px}
+.fb.open{display:block}
+.fr2{display:flex;gap:8px;margin-bottom:6px;font-size:13px}
+.fr2 span:first-child{color:var(--text3);min-width:75px;font-size:10px;font-family:var(--font-mono);margin-top:1px;font-weight:500}
+
+/* ── 3D SIMULATOR ── */
+.sim-layout{display:grid;grid-template-columns:220px 1fr 200px;gap:16px;align-items:start}
+.parts-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.parts-panel h4{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;font-family:var(--font-mono)}
+.part-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;cursor:grab;transition:.15s;display:flex;align-items:center;gap:10px;position:relative;user-select:none}
+.part-item:active{cursor:grabbing}
+.part-item:hover:not(.installed){border-color:var(--accent);background:rgba(232,25,44,.05);transform:translateY(-1px)}
+.part-item.installed{opacity:.5;cursor:pointer;border-color:var(--green);background:var(--surface2)}
+.part-item.installed:hover{opacity:.85;border-color:var(--red);background:rgba(220,38,38,.08)}
+.part-item.installed:hover .part-remove-x{color:var(--red);transform:scale(1.2)}
+.part-remove-x{position:absolute;top:8px;right:8px;font-size:18px;font-weight:300;color:var(--text3);font-family:var(--font-mono);transition:.15s;line-height:1;pointer-events:none}
+.part-mini{width:64px;height:48px;background:radial-gradient(ellipse at center,#1a1a25 0%,#0a0a10 100%);border-radius:6px;flex-shrink:0;border:1px solid var(--border)}
+.part-mini-transfer{display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);background:radial-gradient(ellipse at center,rgba(232,25,44,.12) 0%,#0a0a10 100%);font-family:var(--font-mono);font-weight:700}
+.part-transfer{background:linear-gradient(120deg,rgba(232,25,44,.04),var(--surface2))}
+.part-mini canvas{display:block;width:100%;height:100%}
+.pi-info strong{display:block;font-size:11px;color:var(--text);font-weight:600;line-height:1.2}
+.pi-info span{font-size:9.5px;color:var(--text3);font-family:var(--font-mono);line-height:1.3;margin-top:2px;display:block}
+
+#canvas-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);position:relative}
+#sim-canvas{display:block;width:100%;height:460px}
+.canvas-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--text2);font-family:var(--font-mono);background:rgba(6,7,10,.9);border:1px solid var(--border);padding:4px 10px;border-radius:20px;pointer-events:none}
+
+.status-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.status-panel h4{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px;font-family:var(--font-mono)}
+.slot-status{padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:12px;transition:.2s}
+.slot-status.empty{background:var(--surface2);border:1px dashed var(--border);color:var(--text3)}
+.slot-status.filled{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:var(--green)}
+.slot-status.next{background:var(--accent-dim);border:1px solid rgba(232,25,44,.2);color:var(--accent);font-weight:600}
+.slot-label{font-size:9.5px;font-family:var(--font-mono);opacity:.7;display:block}
+.prog-wrap{margin:12px 0}
+.prog-track{height:4px;background:var(--surface2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
+.prog-fill{height:100%;background:var(--accent);transition:width .4s ease;border-radius:3px}
+.prog-label{font-size:10.5px;color:var(--text3);font-family:var(--font-mono);margin-top:4px;text-align:center}
+
+.sim-log{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:10px;margin-top:14px;font-family:var(--font-mono);font-size:10.5px;max-height:100px;overflow-y:auto}
+.sim-log p{margin-bottom:2px;color:var(--text2)}
+.sim-log p.ok{color:var(--green)}
+.sim-log p.warn{color:var(--orange)}
+.sim-log p.info{color:var(--accent)}
+
+.power-btn{width:100%;padding:11px;font-size:13.5px;font-weight:700;border-radius:7px;cursor:none!important;transition:.2s;margin-top:10px;border:none;font-family:var(--font);letter-spacing:.3px}
+@keyframes shakeErr{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#sim-canvas{display:block;width:100%;height:520px;border-radius:10px;cursor:none!important}
+#sim-canvas:active{cursor:none!important}
+.power-btn:disabled{opacity:.3;cursor:not-allowed}
+.pow-off{background:rgba(220,38,38,.12);color:#f87171;border:1px solid rgba(220,38,38,.2)}
+.pow-on{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(22,163,74,.2)}
+
+/* ── QUIZ ── */
+.qwrap{max-width:660px;margin:0 auto}
+.qpb{height:2px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.qpf{height:100%;background:var(--accent);transition:width .35s ease}
+.qmeta{display:flex;justify-content:space-between;font-size:10.5px;font-family:var(--font-mono);color:var(--text3);margin-bottom:18px}
+.qq{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q-num{font-size:9.5px;font-family:var(--font-mono);color:var(--accent);margin-bottom:7px;font-weight:600;letter-spacing:1.5px}
+.q-text{font-size:16px;color:var(--text);font-weight:700;line-height:1.4}
+.q-scene{font-size:12px;color:var(--text2);margin-top:5px;font-style:italic}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qo{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:7px;padding:11px 16px;
+  cursor:pointer;transition:.15s;
+  font-size:13px;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.qo:hover:not(.dis){border-color:var(--accent);background:var(--accent-dim)}
+.qo.correct{border-color:var(--green)!important;background:rgba(34,197,94,.08)!important;color:var(--green)!important}
+.qo.wrong{border-color:#f87171!important;background:rgba(248,113,113,.08)!important;color:#f87171!important}
+.qo.dis{cursor:default}
+.ql{
+  font-family:var(--font-mono);font-size:10.5px;
+  width:22px;height:22px;border-radius:4px;
+  background:var(--surface2);display:flex;
+  align-items:center;justify-content:center;
+  flex-shrink:0;font-weight:600;
+}
+.qfb{border-radius:6px;padding:12px 16px;font-size:13px;margin-top:8px;display:none}
+.qfb.show{display:block}
+.qfb.ok{border-left:2px solid var(--green);background:rgba(34,197,94,.07);color:var(--green)}
+.qfb.bad{border-left:2px solid #f87171;background:rgba(248,113,113,.07);color:var(--text)}
+.qfb.bad strong{color:#f87171}
+.qresult{text-align:center;padding:40px 20px}
+.qresult .sn{font-family:var(--font-display);font-size:80px;color:var(--accent);line-height:1;letter-spacing:1px}
+.qresult .sl2{font-size:22px;color:var(--text);font-weight:700;margin-top:6px}
+.qresult .sm2{color:var(--text2);font-size:13px;margin-top:6px}
+
+/* ── STEPS ── */
+.step-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step-item:last-child{border-bottom:none}
+.step-num{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--accent-dim);color:var(--accent);
+  border:1px solid rgba(232,25,44,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;flex-shrink:0;
+  font-family:var(--font-mono);
+}
+.step-content strong{display:block;font-size:13px;color:var(--text);font-weight:700;margin-bottom:2px}
+.step-content span{font-size:12px;color:var(--text2)}
+
+/* ── CHECKLIST ── */
+.chk-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;cursor:pointer;transition:.12s;font-size:13px}
+.chk-item:hover{background:var(--surface2)}
+.chk-item input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+.chk-item.done{color:var(--text3);text-decoration:line-through}
+
+/* ── MOBILE ── */
+.mob-btn{
+  display:none;position:fixed;top:12px;left:12px;z-index:200;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:7px 11px;cursor:pointer;
+  font-size:15px;color:var(--text);
+}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);transition:.25s}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .mob-btn{display:block}
+  .g2,.g3,.dg,.sim-layout{grid-template-columns:1fr}
+  .page{padding:16px 14px 50px}
+  .topbar{padding:12px 14px 12px 52px}
+  .home-hero-title{font-size:48px}
+  .home-hero-inner{padding:28px 24px 20px}
+  .home-stats-row{padding:14px 24px;flex-wrap:wrap;gap:14px}
+}
+
+/* ── SCROLL ANIMATIONS ── */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Sidebar active glow */
+.nav-item.active{
+  box-shadow: inset 0 0 20px rgba(232,25,44,.05);
+}
+
+/* Page active shimmer border on hero */
+@keyframes borderRun{
+  0%{background-position:0% 0%}
+  100%{background-position:300% 0%}
+}
+
+/* ── VIDEO PANEL ── */
+.hero-video-panel{
+  position:relative;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid var(--border2);
+  box-shadow:0 0 0 1px rgba(232,25,44,.12), var(--shadow-md);
+  cursor:pointer;
+  transition:.25s;
+  aspect-ratio:16/9;
+  flex:1;
+  min-width:0;
+}
+.hero-video-panel:hover{
+  border-color:rgba(232,25,44,.5);
+  box-shadow:0 0 0 1px rgba(232,25,44,.3), 0 8px 40px rgba(232,25,44,.18);
+  transform:translateY(-3px);
+}
+.hero-video-panel iframe{
+  width:100%;height:100%;border:none;display:block;
+  border-radius:10px;
+}
+.hero-video-thumb{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0e0f12 0%,#16131a 100%);
+  z-index:2;
+  transition:.3s;
+  gap:12px;
+}
+.hero-video-thumb.hidden{opacity:0;pointer-events:none;}
+.hero-video-play{
+  width:62px;height:62px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;
+  box-shadow:0 0 0 8px rgba(232,25,44,.15);
+  transition:.2s;
+  flex-shrink:0;
+}
+.hero-video-panel:hover .hero-video-play{
+  transform:scale(1.1);
+  box-shadow:0 0 0 12px rgba(232,25,44,.2);
+}
+.hero-video-label{
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:2px;
+  color:var(--text3);text-transform:uppercase;
+}
+.hero-video-title{
+  font-size:13px;color:var(--text2);
+  text-align:center;padding:0 20px;font-weight:500;
+}
+.hero-video-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;
+  background:rgba(232,25,44,.9);color:#fff;
+  padding:3px 10px;border-radius:20px;
+  text-transform:uppercase;font-weight:700;
+  backdrop-filter:blur(4px);
+}
+.hero-video-yt{
+  position:absolute;top:12px;right:12px;z-index:3;
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--font-mono);font-size:9px;
+  color:var(--text3);letter-spacing:1px;
+}
+.hero-video-yt svg{opacity:.5;transition:.2s}
+.hero-video-panel:hover .hero-video-yt svg{opacity:1;color:#ff0000}
+
+/* make hero content + video sit side-by-side */
+.home-hero-body{
+  display:block;
+  position:relative;
+}
+.home-hero-inner{flex:0 0 auto;width:500px;}
+.home-hero-video-wrap{
+  position:absolute;
+  top:0;
+  right:0;
+  width:380px;
+  padding:20px;
+  background:transparent;
+  z-index:3;
+}
+.hero-video-panel{
+  aspect-ratio:16/9;
+  width:100%;
+}
+@media(max-width:900px){
+  .home-hero-body{display:block}
+  .home-hero-inner{width:100%}
+  .home-hero-video-wrap{position:static;width:100%;padding:0 14px 14px}
+}
+/* ── GEOMETRIC 3D BG CANVAS ── */
+#geo3d-canvas{
+  position:fixed;
+  top:0;left:220px;
+  width:calc(100vw - 220px);
+  height:100vh;
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+#geo3d-canvas.visible{opacity:1}
+</style>
+</head>
+<body>
+
+<button class="mob-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- GEOMETRIC 3D BACKGROUND — always present, shown only on dashboard -->
+<canvas id="geo3d-canvas"></canvas>
+
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">UFCD 0802</div>
+    <h1>PCTech Manual</h1>
+    <p>Processamento Computacional</p>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-section">Conteúdo</div>
+  <a class="nav-item active" onclick="nav('home')" href="#"><span class="ni">01</span>Dashboard</a>
+  <a class="nav-item" onclick="nav('historia')" href="#"><span class="ni">02</span>História</a>
+  <a class="nav-item" onclick="nav('montagem')" href="#"><span class="ni">03</span>Montagem</a>
+  <a class="nav-item" onclick="nav('so')" href="#"><span class="ni">04</span>Sistema Operativo</a>
+  <div class="nav-divider"></div>
+  <div class="nav-section">Interativo</div>
+  <a class="nav-item" onclick="nav('sim')" href="#"><span class="ni">3D</span>Simulador</a>
+  <a class="nav-item" onclick="nav('quiz')" href="#"><span class="ni">Q</span>Quiz</a>
+  <div class="sidebar-footer">Tomás Egrejas · João Lourenço · ATEC<br/><span id="clk"></span></div>
+</nav>
+
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-title" id="tt">Dashboard</div>
+    <div class="topbar-date" id="td"></div>
+  </div>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PAGE TRANSITION OVERLAY -->
+<div id="page-transition"></div>
+
+<!-- HOME -->
+<div class="page active" id="p-home">
+
+  <!-- CANVAS BACKGROUND — particles -->
+  <canvas id="home-bg-canvas" style="position:fixed;top:0;left:220px;width:calc(100vw - 220px);height:100vh;z-index:0;pointer-events:none;opacity:0.3"></canvas>
+
+  <div style="position:relative;z-index:2">
+
+  <!-- HERO -->
+  <div class="home-hero">
+    <!-- Geodesic sphere SVG canvas -->
+    <canvas id="hero-sphere"></canvas>
+
+    <div class="home-hero-body">
+    <div class="home-hero-inner">
+      <div class="home-hero-eyebrow">
+        <span class="home-dot"></span>
+        UFCD 0802 · PCTech Manual
+      </div>
+      <h1 class="home-hero-title">
+        <span class="hero-word"><span class="hero-word-inner">Hardware</span></span>
+        <span class="hero-word"><span class="hero-word-inner">&amp;</span></span>
+        <br>
+        <span class="home-hero-gradient" data-text="Diagnóstico" style="display:block;overflow:visible;position:relative">Diagnóstico</span>
+      </h1>
+      <p class="home-hero-sub">Relatório técnico interativo sobre montagem de PCs,<br>componentes e sistemas operativos.</p>
+      <div class="home-hero-actions">
+        <button class="home-btn-primary" onclick="nav('sim')">↗ Simulador 3D</button>
+        <button class="home-btn-ghost" onclick="nav('quiz')">Quiz Diagnóstico</button>
+      </div>
+    </div>
+
+    <!-- VIDEO PANEL -->
+    <div class="home-hero-video-wrap">
+      <div class="hero-video-panel" id="heroVideoPanel" onclick="playHeroVideo()">
+        <div class="hero-video-badge">▶ Vídeo</div>
+        <div class="hero-video-yt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          YouTube
+        </div>
+        <div class="hero-video-thumb" id="heroVideoThumb">
+          <div class="hero-video-play">▶</div>
+          <div class="hero-video-label">Assistir agora</div>
+          <div class="hero-video-title">Hardware &amp; Diagnóstico de PCs<br><span style="color:var(--text3);font-size:11px">Montagem, componentes e sistemas operativos</span></div>
+        </div>
+        <iframe id="heroVideoIframe"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px;display:none">
+        </iframe>
+      </div>
+    </div>
+    </div><!-- /home-hero-body -->
+    <div class="home-stats-row">
+      <div class="home-stat">
+        <div class="home-stat-n"><span class="stat-count" data-target="4">0</span></div>
+        <div class="home-stat-l">Módulos</div>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <div class="home-stat-n"><span class="stat-count" data-target="10">0</span></div>
+        <div class="home-stat-l">Perguntas Quiz</div>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <div class="home-stat-n">3D</div>
+        <div class="home-stat-l">Simulador</div>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <div class="home-stat-n"><span class="stat-count" data-target="7">0</span></div>
+        <div class="home-stat-l">Componentes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION LABEL -->
+  <div class="home-section-label reveal">
+    <span>MÓDULOS DO CURSO</span>
+    <div class="home-section-line"></div>
+  </div>
+
+  <!-- CARDS GRID -->
+  <div class="home-grid">
+    <div class="home-card reveal" onclick="nav('historia')" style="animation-delay:.05s">
+      <div class="home-card-accent" style="--ca:#e8192c"></div>
+      <div class="home-card-top">
+        <div class="home-card-num" style="--ci:#e8192c;--cis:rgba(232,25,44,.12)">01</div>
+        <div class="home-card-tag">Módulo 01</div>
+      </div>
+      <div class="home-card-title">História da Informática</div>
+      <div class="home-card-desc">Da válvula termoiónica de 1945 ao silício de 3nm em 2024 — oitenta anos que redesenharam o mundo.</div>
+      <div class="home-card-footer"><span class="home-card-badge" style="--cb:#e8192c;--cbs:rgba(232,25,44,.12)">Cronologia</span><span class="home-card-arrow">→</span></div>
+    </div>
+    <div class="home-card reveal" onclick="nav('montagem')" style="animation-delay:.1s">
+      <div class="home-card-accent" style="--ca:#f59e0b"></div>
+      <div class="home-card-top">
+        <div class="home-card-num" style="--ci:#f59e0b;--cis:rgba(245,158,11,.12)">02</div>
+        <div class="home-card-tag">Módulo 02</div>
+      </div>
+      <div class="home-card-title">Montagem Passo-a-Passo</div>
+      <div class="home-card-desc">Sequência completa de montagem de um PC com checklist, dicas práticas e protocolos de segurança ESD.</div>
+      <div class="home-card-footer"><span class="home-card-badge" style="--cb:#f59e0b;--cbs:rgba(245,158,11,.12)">10 Passos</span><span class="home-card-arrow">→</span></div>
+    </div>
+    <div class="home-card reveal" onclick="nav('so')" style="animation-delay:.15s">
+      <div class="home-card-accent" style="--ca:#4ade80"></div>
+      <div class="home-card-top">
+        <div class="home-card-num" style="--ci:#4ade80;--cis:rgba(74,222,128,.12)">03</div>
+        <div class="home-card-tag">Módulo 03</div>
+      </div>
+      <div class="home-card-title">Sistema Operativo</div>
+      <div class="home-card-desc">Famílias Windows, Linux e macOS — kernel, sistemas de ficheiros, instalação, drivers, segurança e linha de comandos.</div>
+      <div class="home-card-footer"><span class="home-card-badge" style="--cb:#4ade80;--cbs:rgba(74,222,128,.12)">Aprofundado</span><span class="home-card-arrow">→</span></div>
+    </div>
+    <div class="home-card home-card-featured reveal" onclick="nav('sim')" style="animation-delay:.2s">
+      <div class="home-card-accent" style="--ca:#e8192c"></div>
+      <div class="home-card-top">
+        <div class="home-card-num" style="--ci:#e8192c;--cis:rgba(232,25,44,.18)">3D</div>
+        <div class="home-card-tag">Interativo</div>
+      </div>
+      <div class="home-card-title">Simulador de Montagem 3D</div>
+      <div class="home-card-desc">Constrói o PC do zero por arrastar peças. Carrega no botão de power do gabinete para ligar.</div>
+      <div class="home-card-footer"><span class="home-card-badge" style="--cb:#e8192c;--cbs:rgba(232,25,44,.18)">7 Componentes</span><span class="home-card-arrow">→</span></div>
+    </div>
+    <div class="home-card reveal" onclick="nav('quiz')" style="animation-delay:.25s">
+      <div class="home-card-accent" style="--ca:#fb923c"></div>
+      <div class="home-card-top">
+        <div class="home-card-num" style="--ci:#fb923c;--cis:rgba(251,146,60,.12)">Q</div>
+        <div class="home-card-tag">Avaliação</div>
+      </div>
+      <div class="home-card-title">Quiz de Diagnóstico</div>
+      <div class="home-card-desc">Dez cenários reais de avaria e diagnóstico para testar conhecimentos práticos.</div>
+      <div class="home-card-footer"><span class="home-card-badge" style="--cb:#fb923c;--cbs:rgba(251,146,60,.12)">10 Perguntas</span><span class="home-card-arrow">→</span></div>
+    </div>
+  </div>
+
+  </div>
+</div>
+<!-- HISTÓRIA -->
+<div class="page" id="p-historia">
+  <div class="ph"><div class="ph-tag">MÓDULO 01 · HISTÓRIA</div><h2>Da Válvula ao Silício</h2><p>Oitenta anos de inovação que transformaram a sociedade — uma cronologia técnica e contextual da computação moderna.</p></div>
+
+  <!-- ERAS -->
+  <div class="hist-section-label"><span>AS CINCO ERAS DA COMPUTAÇÃO</span></div>
+
+  <div class="hist-eras">
+    <div class="hist-era">
+      <div class="hist-era-header">
+        <div class="hist-era-period">1940 — 1956</div>
+        <div class="hist-era-tag" style="--et:#ff4d5e">1.ª geração</div>
+      </div>
+      <h4 class="hist-era-title">Válvulas termoiónicas</h4>
+      <p class="hist-era-text">Computadores ocupavam salas inteiras e utilizavam <strong>válvulas a vácuo</strong> como elementos de comutação. Geravam imenso calor, queimavam frequentemente e exigiam sistemas de refrigeração industriais. A programação era feita por reconfiguração de cabos físicos ou cartões perfurados.</p>
+      <div class="hist-era-keys">
+        <span><strong>Marcos:</strong> ENIAC, UNIVAC I, IBM 701</span>
+        <span><strong>Linguagem:</strong> código máquina e assembly</span>
+        <span><strong>Memória:</strong> tambores magnéticos</span>
+      </div>
+    </div>
+    <div class="hist-era">
+      <div class="hist-era-header">
+        <div class="hist-era-period">1956 — 1963</div>
+        <div class="hist-era-tag" style="--et:#ff6b6b">2.ª geração</div>
+      </div>
+      <h4 class="hist-era-title">Transístores discretos</h4>
+      <p class="hist-era-text">A substituição das válvulas por <strong>transístores discretos</strong> reduziu o tamanho, o consumo e o calor. Surgiram as primeiras linguagens de alto nível — <strong>FORTRAN</strong> (1957) e <strong>COBOL</strong> (1959) — que tornaram a programação acessível além de especialistas em hardware.</p>
+      <div class="hist-era-keys">
+        <span><strong>Marcos:</strong> IBM 1401, PDP-1, IBM 7090</span>
+        <span><strong>Linguagem:</strong> FORTRAN, COBOL, ALGOL</span>
+        <span><strong>Memória:</strong> núcleos de ferrite</span>
+      </div>
+    </div>
+    <div class="hist-era">
+      <div class="hist-era-header">
+        <div class="hist-era-period">1964 — 1971</div>
+        <div class="hist-era-tag" style="--et:#4ade80">3.ª geração</div>
+      </div>
+      <h4 class="hist-era-title">Circuitos integrados</h4>
+      <p class="hist-era-text">Centenas de transístores num único <strong>chip de silício</strong>. Surge a multiprogramação, os sistemas de partilha de tempo e os primeiros sistemas operativos. A IBM lança o System/360 (1964), inaugurando o conceito de família de computadores compatíveis.</p>
+      <div class="hist-era-keys">
+        <span><strong>Marcos:</strong> IBM System/360, DEC PDP-8</span>
+        <span><strong>Linguagem:</strong> BASIC, Pascal, C (1972)</span>
+        <span><strong>Memória:</strong> semicondutor MOS</span>
+      </div>
+    </div>
+    <div class="hist-era">
+      <div class="hist-era-header">
+        <div class="hist-era-period">1971 — 2010</div>
+        <div class="hist-era-tag" style="--et:#fb923c">4.ª geração</div>
+      </div>
+      <h4 class="hist-era-title">Microprocessadores</h4>
+      <p class="hist-era-text">Em 1971, a Intel lança o <strong>4004</strong>, o primeiro microprocessador completo num único chip — 2 300 transístores, 740 kHz. Em 1981 a IBM lança o <strong>IBM PC</strong> com Intel 8088 e MS-DOS, definindo o standard PC. A internet pública surge em 1993; a Web torna-se ubíqua em 2000s.</p>
+      <div class="hist-era-keys">
+        <span><strong>Marcos:</strong> Intel 4004, IBM PC, Pentium, Windows 95</span>
+        <span><strong>Linguagem:</strong> C++, Java, Python, JavaScript</span>
+        <span><strong>Memória:</strong> DRAM, primeiros SSDs</span>
+      </div>
+    </div>
+    <div class="hist-era">
+      <div class="hist-era-header">
+        <div class="hist-era-period">2010 — Presente</div>
+        <div class="hist-era-tag" style="--et:#e8192c">5.ª geração</div>
+      </div>
+      <h4 class="hist-era-title">Inteligência artificial e ARM</h4>
+      <p class="hist-era-text">Era da <strong>computação ubíqua</strong>: smartphones com mais poder que supercomputadores dos anos 90, GPUs com milhares de cores especializadas em IA, e a transição de x86 para <strong>ARM</strong> (Apple Silicon, 2020). Modelos de IA generativa redefinem a relação humano-computador.</p>
+      <div class="hist-era-keys">
+        <span><strong>Marcos:</strong> Apple M1/M3, NVIDIA H100, GPT-4</span>
+        <span><strong>Paradigmas:</strong> cloud, edge, IA, quântica</span>
+        <span><strong>Memória:</strong> DDR5, NVMe PCIe 5.0, HBM3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hist-section-label"><span>CRONOLOGIA TÉCNICA DETALHADA</span></div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><h3>Marcos do hardware</h3><span class="ctag">1945 — 2024</span></div>
+      <div class="tl">
+        <div class="tli"><div class="tli-year">1945</div><p><strong>ENIAC</strong> — primeiro computador eletrónico de uso geral. 30 toneladas, 18 000 válvulas, 150 kW de consumo.</p></div>
+        <div class="tli"><div class="tli-year">1947</div><p><strong>Transístor</strong> (Bell Labs) — Bardeen, Brattain e Shockley criam o substituto da válvula. Prémio Nobel da Física 1956.</p></div>
+        <div class="tli"><div class="tli-year">1958</div><p><strong>Circuito integrado</strong> — Jack Kilby (Texas Instruments) integra vários transístores num único bloco de germânio.</p></div>
+        <div class="tli"><div class="tli-year">1971</div><p>Intel <strong>4004</strong> — primeiro microprocessador comercial. 2 300 transístores, 740 kHz, 4-bit.</p></div>
+        <div class="tli"><div class="tli-year">1976</div><p><strong>Apple I</strong> de Steve Wozniak — placa única vendida por 666,66 USD. Início do PC pessoal.</p></div>
+        <div class="tli"><div class="tli-year">1981</div><p><strong>IBM PC</strong> com Intel 8088 e MS-DOS. Arquitetura aberta lança a indústria dos clones.</p></div>
+        <div class="tli"><div class="tli-year">1985</div><p>Intel <strong>80386</strong> — 32-bit, 275 000 transístores. Suporta multitarefa real e memória virtual.</p></div>
+        <div class="tli"><div class="tli-year">1993</div><p><strong>Pentium</strong> 60 MHz — arquitetura superscalar. Era do multimédia, jogos 3D e CD-ROM.</p></div>
+        <div class="tli"><div class="tli-year">2003</div><p>AMD <strong>Athlon 64</strong> — primeiro x86 de 64-bit para consumo. Suporta &gt;4 GB de RAM.</p></div>
+        <div class="tli"><div class="tli-year">2006</div><p>Intel <strong>Core 2 Duo</strong> — multi-core mainstream. Fim da corrida pelos GHz, início da paralelização.</p></div>
+        <div class="tli"><div class="tli-year">2007</div><p><strong>iPhone</strong> com chip ARM — democratização da computação móvel de alto desempenho.</p></div>
+        <div class="tli"><div class="tli-year">2017</div><p>NVIDIA <strong>Volta V100</strong> — primeiros Tensor Cores. GPUs tornam-se motores de IA.</p></div>
+        <div class="tli"><div class="tli-year">2020</div><p>Apple <strong>M1</strong> ARM 5 nm — desempenho superior ao x86 com metade do consumo. Início da transição.</p></div>
+        <div class="tli"><div class="tli-year">2024</div><p>NVIDIA <strong>Blackwell B200</strong> — 208 mil milhões de transístores. Arquitetura dedicada a IA generativa.</p></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="ch"><h3>Lei de Moore — transístores por chip</h3><span class="ctag">+34M%</span></div>
+        <p style="font-size:12.5px;color:var(--text2);margin-bottom:14px">Em 1965, Gordon Moore previu que o número de transístores num chip duplicaria a cada dois anos. A previsão manteve-se durante quase 60 anos.</p>
+        <div class="sb"><div class="sb-label"><span>Intel 4004 (1971)</span><span>2 300</span></div><div class="sb-track"><div class="sb-fill" style="width:1%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Intel 80386 (1985)</span><span>275 K</span></div><div class="sb-track"><div class="sb-fill" style="width:4%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Pentium (1993)</span><span>3,1 M</span></div><div class="sb-track"><div class="sb-fill" style="width:8%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Pentium 4 (2000)</span><span>42 M</span></div><div class="sb-track"><div class="sb-fill" style="width:18%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Core i7 Nehalem (2008)</span><span>731 M</span></div><div class="sb-track"><div class="sb-fill" style="width:38%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Apple M1 (2020)</span><span>16 B</span></div><div class="sb-track"><div class="sb-fill" style="width:62%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>Apple M3 Max (2023)</span><span>92 B</span></div><div class="sb-track"><div class="sb-fill" style="width:82%"></div></div></div>
+        <div class="sb"><div class="sb-label"><span>NVIDIA Blackwell (2024)</span><span>208 B</span></div><div class="sb-track"><div class="sb-fill" style="width:100%"></div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Gerações de redes móveis</h3></div>
+        <table class="tt"><thead><tr><th>Geração</th><th>Período</th><th>Velocidade típica</th></tr></thead><tbody>
+          <tr><td><strong>1G</strong> AMPS</td><td>1980s</td><td>2,4 kbps · só voz</td></tr>
+          <tr><td><strong>2G</strong> GSM</td><td>1990s</td><td>64 kbps · SMS, voz</td></tr>
+          <tr><td><strong>3G</strong> UMTS</td><td>2000s</td><td>7,2 Mbps · vídeo</td></tr>
+          <tr><td><strong>4G</strong> LTE</td><td>2010s</td><td>150 Mbps · streaming</td></tr>
+          <tr><td><strong>5G</strong> NR</td><td>2020s</td><td>10 Gbps · IoT, AR</td></tr>
+          <tr><td><strong>6G</strong> (estudo)</td><td>2030s</td><td>~1 Tbps · holografia</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MONTAGEM -->
+<div class="page" id="p-montagem">
+  <div class="ph"><div class="ph-tag">MÓDULO 02 · MONTAGEM</div><h2>Montagem de Hardware</h2><p>Sequência completa, segurança ESD e checklist técnica para montar um PC do zero.</p></div>
+  <div class="co w"><strong>Segurança ESD:</strong> Usa pulseira antiestática ou toca numa superfície metálica aterrada antes de manusear componentes. Trabalha numa superfície não condutora e mantém os componentes nas embalagens originais até precisares deles.</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><h3>Sequência de montagem</h3></div>
+      <div id="steps-list"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>Checklist de Montagem</h3></div>
+      <div id="chk-list"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" id="chk-fill" style="width:0%"></div></div><div class="prog-label" id="chk-lbl">0 / 12 concluídos</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SO -->
+<div class="page" id="p-so">
+  <div class="ph"><div class="ph-tag">MÓDULO 03 · SISTEMA OPERATIVO</div><h2>Sistema Operativo</h2><p>Kernel, sistemas de ficheiros, instalação, gestão de drivers e segurança — fundamentos do software que controla todo o hardware.</p></div>
+
+  <!-- INTRO -->
+  <div class="card so-intro">
+    <div class="so-intro-grid">
+      <div>
+        <div class="hist-eyebrow">Definição</div>
+        <h3 class="hist-h3">O que é um sistema operativo</h3>
+        <p class="hist-p">Um <strong>sistema operativo</strong> (SO) é o software de base que faz a ponte entre o hardware físico e as aplicações que o utilizador executa. Gere a memória, escalona processos no CPU, controla os dispositivos de entrada e saída, organiza os ficheiros em disco, autentica utilizadores e protege o sistema de acessos não autorizados.</p>
+        <p class="hist-p">Sem SO, cada programa teria de saber comunicar diretamente com cada componente de hardware — uma situação que a indústria viveu nos primeiros anos do ENIAC. O SO oferece uma camada de abstração: o programador escreve <em>"abrir ficheiro"</em> e o kernel encarrega-se da tradução para os sinais elétricos do disco.</p>
+      </div>
+      <div class="so-arch-diagram">
+        <div class="so-arch-layer so-arch-app">Aplicações<br><span>navegador, editor, jogos</span></div>
+        <div class="so-arch-layer so-arch-shell">Shell / API<br><span>interface utilizador, system calls</span></div>
+        <div class="so-arch-layer so-arch-kernel">Kernel<br><span>processos, memória, drivers</span></div>
+        <div class="so-arch-layer so-arch-hw">Hardware<br><span>CPU, RAM, disco, periféricos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KERNEL FUNCTIONS -->
+  <div class="hist-section-label"><span>FUNÇÕES NUCLEARES DO KERNEL</span></div>
+  <div class="g3 so-funcs">
+    <div class="so-func">
+      <div class="so-func-num">01</div>
+      <div class="so-func-title">Gestão de processos</div>
+      <p>Cria, escalona e termina processos. O <strong>scheduler</strong> divide o tempo do CPU entre múltiplos programas a correr em paralelo, dando a ilusão de simultaneidade. Algoritmos: Round-Robin, CFS (Linux), Priority Scheduling.</p>
+    </div>
+    <div class="so-func">
+      <div class="so-func-num">02</div>
+      <div class="so-func-title">Gestão de memória</div>
+      <p>Aloca e liberta RAM, traduz endereços virtuais em físicos via <strong>MMU</strong>, e usa <strong>swap</strong> em disco quando a RAM se esgota. Protege a memória de cada processo dos restantes.</p>
+    </div>
+    <div class="so-func">
+      <div class="so-func-num">03</div>
+      <div class="so-func-title">Sistema de ficheiros</div>
+      <p>Organiza os dados em disco — diretórios, permissões, metadados. <strong>NTFS</strong> no Windows, <strong>ext4/Btrfs</strong> no Linux, <strong>APFS</strong> no macOS, <strong>exFAT/FAT32</strong> em pen drives.</p>
+    </div>
+    <div class="so-func">
+      <div class="so-func-num">04</div>
+      <div class="so-func-title">Controladores de dispositivo</div>
+      <p>Os <strong>drivers</strong> traduzem comandos genéricos do SO em instruções específicas para cada hardware (GPU, impressora, placa de som). Atualizar drivers é frequentemente a primeira solução para problemas de hardware.</p>
+    </div>
+    <div class="so-func">
+      <div class="so-func-num">05</div>
+      <div class="so-func-title">Segurança e contas</div>
+      <p>Autenticação, controlo de acessos, isolamento de processos, encriptação. <strong>UAC</strong> no Windows, <strong>sudo</strong> no Linux/macOS. <strong>BitLocker</strong> e <strong>FileVault</strong> protegem dados em repouso.</p>
+    </div>
+    <div class="so-func">
+      <div class="so-func-num">06</div>
+      <div class="so-func-title">Rede e comunicações</div>
+      <p>Stack TCP/IP, gestão de interfaces, firewall, partilha de ficheiros, VPN. Permite comunicação segura entre máquinas na rede local e na internet.</p>
+    </div>
+  </div>
+
+  <!-- FAMILIES -->
+  <div class="hist-section-label"><span>FAMÍLIAS DE SISTEMAS OPERATIVOS</span></div>
+  <div class="so-families">
+    <div class="so-family">
+      <div class="so-family-head">
+        <div class="so-family-name">Windows</div>
+        <div class="so-family-vendor">Microsoft · 1985 — presente</div>
+      </div>
+      <p class="so-family-p">SO dominante em PCs domésticos e empresariais. Kernel <strong>NT</strong> (desde Windows NT 3.1, 1993) — híbrido, multitarefa preemptiva, suporte robusto a multiprocessador. Versões atuais: Windows 11 (2021), Windows Server 2025.</p>
+      <div class="so-family-grid">
+        <div><strong>Sistema de ficheiros</strong><span>NTFS, ReFS</span></div>
+        <div><strong>Shell</strong><span>PowerShell, CMD</span></div>
+        <div><strong>Pacotes</strong><span>winget, MSI, EXE</span></div>
+        <div><strong>Licença</strong><span>Comercial</span></div>
+      </div>
+      <div class="so-family-pros"><strong>Pontos fortes:</strong> compatibilidade universal de software, gaming (DirectX), suporte de hardware. <strong>Limitações:</strong> licenciamento, telemetria, requisitos elevados.</div>
+    </div>
+
+    <div class="so-family">
+      <div class="so-family-head">
+        <div class="so-family-name">Linux</div>
+        <div class="so-family-vendor">Linus Torvalds + comunidade · 1991 — presente</div>
+      </div>
+      <p class="so-family-p">Kernel <strong>monolítico modular</strong> de código aberto, distribuído em centenas de "distros": <strong>Ubuntu</strong>, <strong>Debian</strong>, <strong>Fedora</strong>, <strong>Arch</strong>, <strong>Linux Mint</strong>. Domina servidores (96% dos top supercomputadores) e dispositivos embarcados (Android baseia-se no kernel Linux).</p>
+      <div class="so-family-grid">
+        <div><strong>Sistema de ficheiros</strong><span>ext4, Btrfs, ZFS, XFS</span></div>
+        <div><strong>Shell</strong><span>bash, zsh, fish</span></div>
+        <div><strong>Pacotes</strong><span>apt, dnf, pacman, flatpak</span></div>
+        <div><strong>Licença</strong><span>GPL · gratuito</span></div>
+      </div>
+      <div class="so-family-pros"><strong>Pontos fortes:</strong> gratuito, customizável, eficiente, seguro por desenho. <strong>Limitações:</strong> curva de aprendizagem, gaming limitado (a melhorar com Proton/Steam Deck).</div>
+    </div>
+
+    <div class="so-family">
+      <div class="so-family-head">
+        <div class="so-family-name">macOS</div>
+        <div class="so-family-vendor">Apple · 2001 — presente</div>
+      </div>
+      <p class="so-family-p">Baseado em <strong>Darwin</strong> — kernel híbrido derivado do BSD com componentes Mach. Exclusivo a hardware Apple desde 2006. A transição de Intel para chips ARM <strong>Apple Silicon</strong> (M1, 2020) marcou uma reviravolta no desempenho-por-watt.</p>
+      <div class="so-family-grid">
+        <div><strong>Sistema de ficheiros</strong><span>APFS</span></div>
+        <div><strong>Shell</strong><span>zsh (default), bash</span></div>
+        <div><strong>Pacotes</strong><span>App Store, brew, dmg</span></div>
+        <div><strong>Licença</strong><span>Incluída no Mac</span></div>
+      </div>
+      <div class="so-family-pros"><strong>Pontos fortes:</strong> integração hardware-software, criação de conteúdo, ecossistema Apple. <strong>Limitações:</strong> só corre em hardware Apple, hardware caro, gaming reduzido.</div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="card" style="margin-top:18px">
+    <div class="ch"><h3>Comparação rápida de sistemas operativos</h3></div>
+    <table class="tt"><thead><tr><th>SO</th><th>Versão atual</th><th>Ideal para</th><th>Custo</th><th>RAM mín.</th></tr></thead><tbody>
+      <tr><td><strong>Windows 11</strong></td><td>23H2</td><td>Gaming, empresas, uso geral, software profissional</td><td>~145 €</td><td>4 GB</td></tr>
+      <tr><td><strong>Ubuntu</strong></td><td>24.04 LTS</td><td>Programação, servidores, estudo, máquinas antigas</td><td>Gratuito</td><td>2 GB</td></tr>
+      <tr><td><strong>Linux Mint</strong></td><td>22 Wilma</td><td>Quem migra do Windows — interface familiar</td><td>Gratuito</td><td>2 GB</td></tr>
+      <tr><td><strong>Fedora Workstation</strong></td><td>41</td><td>Programadores, tecnologias mais recentes</td><td>Gratuito</td><td>2 GB</td></tr>
+      <tr><td><strong>Debian</strong></td><td>12 Bookworm</td><td>Servidores, sistemas críticos, estabilidade máxima</td><td>Gratuito</td><td>1 GB</td></tr>
+      <tr><td><strong>macOS</strong></td><td>15 Sequoia</td><td>Criação de conteúdo, design, audio profissional</td><td>Incluído</td><td>8 GB</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- WINDOWS 11 REQS -->
+  <div class="g2" style="margin-top:18px">
+    <div class="card">
+      <div class="ch"><h3>Requisitos por sistema operativo</h3><span class="ctag" id="so-req-tag">OFICIAIS</span></div>
+      <div class="so-req-tabs" id="so-req-tabs">
+        <button class="so-req-tab active" onclick="showSoReq('win11')">Windows 11</button>
+        <button class="so-req-tab" onclick="showSoReq('ubuntu')">Ubuntu 24.04</button>
+        <button class="so-req-tab" onclick="showSoReq('mint')">Linux Mint</button>
+        <button class="so-req-tab" onclick="showSoReq('fedora')">Fedora 41</button>
+        <button class="so-req-tab" onclick="showSoReq('macos')">macOS 15</button>
+      </div>
+      <div id="so-req-body"></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>Sistemas de ficheiros</h3></div>
+      <table class="tt"><thead><tr><th>Sistema</th><th>SO típico</th><th>Tamanho máx.</th><th>Notas</th></tr></thead><tbody>
+        <tr><td><strong>NTFS</strong></td><td>Windows</td><td>256 TB</td><td>Permissões, encriptação, compressão</td></tr>
+        <tr><td><strong>ext4</strong></td><td>Linux</td><td>1 EB</td><td>Journaling, robusto, padrão Linux</td></tr>
+        <tr><td><strong>Btrfs</strong></td><td>Linux moderno</td><td>16 EB</td><td>Snapshots, RAID integrado, COW</td></tr>
+        <tr><td><strong>APFS</strong></td><td>macOS</td><td>8 EB</td><td>Otimizado para SSD, snapshots</td></tr>
+        <tr><td><strong>exFAT</strong></td><td>Pen drives</td><td>128 PB</td><td>Compatível Windows + macOS</td></tr>
+        <tr><td><strong>FAT32</strong></td><td>UEFI / pens</td><td>4 GB / ficheiro</td><td>Universal mas ficheiros até 4 GB</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- INSTALLATION PROCESS -->
+  <div class="card" style="margin-top:18px">
+    <div class="ch"><h3>Processo de instalação — sequência completa</h3><span class="ctag">7 ETAPAS</span></div>
+    <p style="font-size:12.8px;color:var(--text2);margin-bottom:18px">Instalar um SO de raiz é um procedimento estandardizado. Seguir todas as etapas pela ordem correta evita perda de dados e problemas pós-instalação.</p>
+    <div class="so-steps">
+      <div class="so-step">
+        <div class="so-step-num">01</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Backup de dados existentes</div>
+          <p>Antes de qualquer instalação, salvaguardar documentos, fotos e configurações em disco externo ou na cloud. Uma instalação limpa apaga todo o conteúdo do disco de destino.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">02</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Criar pen USB bootável</div>
+          <p>Descarregar a ISO oficial do site do fabricante. Usar <strong>Rufus</strong> (Windows) ou <strong>Balena Etcher</strong> (multiplataforma) para gravar a ISO numa pen de pelo menos 8 GB. Para Windows 11 usar GPT/UEFI; para Linux a maioria suporta ambos.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">03</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Configurar BIOS/UEFI</div>
+          <p>Ao ligar o PC, premir <strong>F2</strong>, <strong>DEL</strong> ou <strong>F10</strong> (depende da motherboard). Ativar Secure Boot e TPM 2.0 se vais instalar Windows 11. Definir a pen USB como primeiro dispositivo de arranque.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">04</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Particionamento do disco</div>
+          <p>Apagar partições antigas e criar nova layout. Em Windows: deixar o instalador criar automaticamente as partições EFI, MSR, sistema e recovery. Em Linux: <strong>/boot/efi</strong> (512 MB FAT32), <strong>/</strong> (raiz), <strong>swap</strong> (igual à RAM) e opcionalmente <strong>/home</strong>.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">05</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Instalação do sistema</div>
+          <p>O instalador copia ficheiros do USB para o disco e configura o bootloader. O PC reinicia uma ou mais vezes — não removas a pen até ser pedido. Tempo médio: 15 a 40 minutos consoante o disco.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">06</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Drivers e atualizações</div>
+          <p>Após o primeiro arranque, executar <strong>Windows Update</strong> ou o gestor de pacotes do Linux para apanhar todas as atualizações. Instalar drivers da motherboard (chipset, áudio, rede) e da GPU (NVIDIA, AMD, Intel) a partir do site do fabricante.</p>
+        </div>
+      </div>
+      <div class="so-step">
+        <div class="so-step-num">07</div>
+        <div class="so-step-body">
+          <div class="so-step-title">Segurança pós-instalação</div>
+          <p>Ativar <strong>firewall</strong>, configurar <strong>antivírus</strong> (Defender já basta para Windows), criar conta de utilizador padrão sem privilégios de administrador, ativar <strong>encriptação de disco</strong> (BitLocker / LUKS / FileVault), ativar <strong>autenticação em dois passos</strong> nas contas online.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND LINE -->
+  <div class="g2" style="margin-top:18px">
+    <div class="card">
+      <div class="ch"><h3>Comandos essenciais — Windows (CMD / PowerShell)</h3></div>
+      <table class="tt cli-table"><thead><tr><th>Comando</th><th>Função</th></tr></thead><tbody>
+        <tr><td><code>ipconfig</code></td><td>Ver configuração IP de todas as interfaces de rede</td></tr>
+        <tr><td><code>ping &lt;host&gt;</code></td><td>Testar conectividade a outro computador</td></tr>
+        <tr><td><code>tracert &lt;host&gt;</code></td><td>Ver rota dos pacotes até ao destino</td></tr>
+        <tr><td><code>sfc /scannow</code></td><td>Verificar e reparar ficheiros de sistema</td></tr>
+        <tr><td><code>chkdsk C: /f</code></td><td>Verificar e reparar erros do disco</td></tr>
+        <tr><td><code>tasklist</code></td><td>Listar processos a correr</td></tr>
+        <tr><td><code>shutdown /r /t 0</code></td><td>Reiniciar imediatamente</td></tr>
+        <tr><td><code>winget install &lt;app&gt;</code></td><td>Instalar aplicação pelo gestor oficial</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card">
+      <div class="ch"><h3>Comandos essenciais — Linux / macOS (bash, zsh)</h3></div>
+      <table class="tt cli-table"><thead><tr><th>Comando</th><th>Função</th></tr></thead><tbody>
+        <tr><td><code>ls -la</code></td><td>Listar ficheiros com permissões e detalhes</td></tr>
+        <tr><td><code>cd /caminho</code></td><td>Mudar de diretório</td></tr>
+        <tr><td><code>sudo &lt;cmd&gt;</code></td><td>Executar comando com permissões de administrador</td></tr>
+        <tr><td><code>apt update &amp;&amp; apt upgrade</code></td><td>Atualizar pacotes (Debian/Ubuntu)</td></tr>
+        <tr><td><code>top</code> / <code>htop</code></td><td>Monitor de processos em tempo real</td></tr>
+        <tr><td><code>df -h</code></td><td>Espaço livre em disco em formato legível</td></tr>
+        <tr><td><code>chmod 755 &lt;ficheiro&gt;</code></td><td>Alterar permissões do ficheiro</td></tr>
+        <tr><td><code>grep "padrão" ficheiro</code></td><td>Procurar texto dentro de ficheiros</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULADOR 3D -->
+<div class="page" id="p-sim">
+  <div class="ph"><div class="ph-tag">INTERATIVO · MONTAGEM 3D</div><h2>Simulador de Montagem PC</h2><p>Coloca as peças em qualquer ordem. Se errares, clica numa peça instalada para a remover e tentar de novo. Carrega no botão Power do gabinete para testar.</p></div>
+  
+  <div style="display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:start">
+    
+    <!-- LEFT: Parts bench with 3D previews -->
+    <div>
+      <div class="parts-panel" id="parts-panel-sim">
+        <h4>Bancada de peças</h4>
+        <div id="shelf3d"></div>
+        <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+          <button class="btn btn-outline" style="width:100%;justify-content:center;font-size:12px" onclick="resetSim3d()">Reiniciar montagem</button>
+        </div>
+      </div>
+      <div class="sim-log" id="sim-log3d" style="margin-top:10px">
+        <p class="info">[INFO] Começa por montar o CPU na motherboard</p>
+      </div>
+      <div class="prog-wrap" style="margin-top:10px">
+        <div class="prog-track"><div class="prog-fill" id="sim3d-pf" style="width:0%"></div></div>
+        <div class="prog-label" id="sim3d-pt">0 / 8 instalados</div>
+      </div>
+      <div id="power-instruction" style="margin-top:10px;padding:10px;background:var(--surface2);border:1px dashed var(--border);border-radius:7px;font-size:11.5px;color:var(--text3);text-align:center;font-family:var(--font-mono);line-height:1.5">Para ligar o PC, carrega<br>no botão Power do gabinete.</div>
+    </div>
+
+    <!-- RIGHT: Main 3D scene -->
+    <div id="canvas-wrap" style="position:relative">
+      <canvas id="sim-canvas" style="display:block;width:100%;border-radius:10px;"></canvas>
+      <div class="canvas-hint" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,10,15,.85);color:var(--text2);padding:5px 12px;border-radius:20px;font-size:11px;font-family:var(--font-mono);border:1px solid var(--border)">Arrasta peças · Clica numa peça instalada para remover · Carrega Power para testar</div>
+      <div id="drag-ghost" style="position:fixed;pointer-events:none;display:none;background:var(--accent-soft);border:2px solid var(--accent);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--accent);z-index:9999;white-space:nowrap;box-shadow:0 4px 12px rgba(232,25,44,.4)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="p-quiz">
+  <div class="ph"><div class="ph-tag">AVALIAÇÃO · DIAGNÓSTICO</div><h2>Quiz de Diagnóstico</h2><p>Dez cenários técnicos baseados em situações reais de avaria. Analisa sintomas, identifica causas e escolhe a melhor solução.</p></div>
+  <div class="qwrap" id="quiz-c"></div>
+</div>
+
+</div><!-- /main -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── CLOCK ──
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clk').textContent=n.toLocaleTimeString('pt');
+  document.getElementById('td').textContent=n.toLocaleDateString('pt',{weekday:'short',day:'numeric',month:'short'});
+}
+setInterval(updateClock,1000);updateClock();
+
+// Show geo canvas immediately since home is the default page
+document.getElementById('geo3d-canvas').classList.add('visible');
+
+// ── NAV ──
+const pages={home:'Dashboard',historia:'História',montagem:'Montagem',so:'Sistema Operativo',sim:'Simulador 3D',quiz:'Quiz'};
+function nav(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');});
+  document.getElementById('tt').textContent=pages[id]||id;
+  document.getElementById('sidebar').classList.remove('open');
+  if(id==='sim'&&!simInitialized)initSim3d();
+  // Show geo canvas only on dashboard
+  const geo=document.getElementById('geo3d-canvas');
+  if(id==='home'){geo.classList.add('visible');}else{geo.classList.remove('visible');}
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════════════════
+// GEOMETRIC 3D ROTATING FIGURE — Dashboard background
+// A slowly-spinning dodecahedron wireframe with glowing edges
+// ══════════════════════════════════════════════════════════
+(function(){
+  const cv = document.getElementById('geo3d-canvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+
+  function resize(){
+    cv.width  = cv.offsetWidth  * window.devicePixelRatio;
+    cv.height = cv.offsetHeight * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ── Build dodecahedron vertices & edges ──────────────────
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const inv = 1 / phi;
+
+  // 20 vertices of a regular dodecahedron
+  const rawV = [
+    // ±1, ±1, ±1
+    [ 1, 1, 1],[ 1, 1,-1],[ 1,-1, 1],[ 1,-1,-1],
+    [-1, 1, 1],[-1, 1,-1],[-1,-1, 1],[-1,-1,-1],
+    // 0, ±phi, ±inv
+    [ 0, phi, inv],[ 0, phi,-inv],[ 0,-phi, inv],[ 0,-phi,-inv],
+    // ±inv, 0, ±phi
+    [ inv, 0, phi],[-inv, 0, phi],[ inv, 0,-phi],[-inv, 0,-phi],
+    // ±phi, ±inv, 0
+    [ phi, inv, 0],[ phi,-inv, 0],[-phi, inv, 0],[-phi,-inv, 0],
+  ];
+
+  // Normalize to unit sphere
+  const verts = rawV.map(v => {
+    const l = Math.sqrt(v[0]**2 + v[1]**2 + v[2]**2);
+    return [v[0]/l, v[1]/l, v[2]/l];
+  });
+
+  // 30 edges of the dodecahedron (pairs of vertex indices sharing a face edge)
+  const edges = [
+    [0,8],[0,12],[0,16],
+    [1,9],[1,14],[1,16],
+    [2,10],[2,12],[2,17],
+    [3,11],[3,14],[3,17],
+    [4,8],[4,13],[4,18],
+    [5,9],[5,15],[5,18],
+    [6,10],[6,13],[6,19],
+    [7,11],[7,15],[7,19],
+    [8,9],[10,11],[12,13],[14,15],[16,17],[18,19],
+  ];
+
+  // ── Second shape: icosahedron layered behind ─────────────
+  const icoV_raw = [
+    [0, 1, phi],[0,-1, phi],[0, 1,-phi],[0,-1,-phi],
+    [ 1, phi,0],[-1, phi,0],[ 1,-phi,0],[-1,-phi,0],
+    [ phi,0, 1],[ phi,0,-1],[-phi,0, 1],[-phi,0,-1],
+  ].map(v=>{ const l=Math.sqrt(v[0]**2+v[1]**2+v[2]**2); return [v[0]/l,v[1]/l,v[2]/l]; });
+
+  const icoEdges = [
+    [0,1],[0,4],[0,5],[0,8],[0,10],
+    [1,6],[1,7],[1,8],[1,10],
+    [2,3],[2,4],[2,5],[2,9],[2,11],
+    [3,6],[3,7],[3,9],[3,11],
+    [4,5],[4,8],[4,9],
+    [5,10],[5,11],
+    [6,7],[6,8],[6,9],
+    [7,10],[7,11],
+    [8,9],[10,11],
+  ];
+
+  // ── Rotation state ────────────────────────────────────────
+  let rotX = 0.3, rotY = 0.1, rotZ = 0.05;
+
+  function rotateVert(v, rx, ry, rz){
+    let [x,y,z] = v;
+    // Rotate X
+    let y2 = y*Math.cos(rx) - z*Math.sin(rx);
+    let z2 = y*Math.sin(rx) + z*Math.cos(rx);
+    y=y2; z=z2;
+    // Rotate Y
+    let x2 = x*Math.cos(ry) + z*Math.sin(ry);
+    let z3 =-x*Math.sin(ry) + z*Math.cos(ry);
+    x=x2; z=z3;
+    // Rotate Z
+    let x3 = x*Math.cos(rz) - y*Math.sin(rz);
+    let y3 = x*Math.sin(rz) + y*Math.cos(rz);
+    return [x3, y3, z];
+  }
+
+  function project(v, W, H, R, fov){
+    const sz = R * fov / (fov + v[2] * 0.6);
+    return { sx: W/2 + v[0]*sz, sy: H/2 + v[1]*sz, z: v[2] };
+  }
+
+  function drawShape(vList, eList, W, H, R, fov, baseAlpha, color){
+    const proj = vList.map(v => {
+      const rv = rotateVert(v, rotX, rotY, rotZ);
+      return project(rv, W, H, R, fov);
+    });
+
+    eList.forEach(([a,b]) => {
+      const pa = proj[a], pb = proj[b];
+      const depth = (pa.z + pb.z) / 2;
+      const t = Math.max(0, Math.min(1, (depth + 1) / 2));
+      const alpha = Math.min(0.75, baseAlpha * (0.15 + t * 0.65));
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.strokeStyle = color.replace('A', alpha.toFixed(2));
+      ctx.lineWidth = 0.8 + t * 0.8;
+      ctx.stroke();
+    });
+
+    // Vertex dots on front hemisphere
+    proj.forEach(p => {
+      if(p.z > -0.1){
+        const t = (p.z+1)/2;
+        const a = Math.min(0.8, baseAlpha * (0.15 + t * 0.6));
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, 1.8, 0, Math.PI*2);
+        ctx.fillStyle = color.replace('A', a.toFixed(2));
+        ctx.fill();
+      }
+    });
+  }
+
+  // Make canvas visible after a short delay (smooth fade-in)
+  setTimeout(() => { cv.classList.add('visible'); }, 400);
+
+  function draw(){
+    const W = cv.offsetWidth, H = cv.offsetHeight;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Centre of screen, large radius
+    const R = Math.min(W, H) * 0.38;
+    const fov = 3.0;
+
+    // Draw icosahedron slightly behind (dimmer, smaller)
+    const R2 = R * 0.7;
+    drawShape(icoV_raw, icoEdges, W, H, R2, fov, 0.7, 'rgba(232,25,44,A)');
+
+    // Draw dodecahedron on top (brighter)
+    drawShape(verts, edges, W, H, R, fov, 1.2, 'rgba(210,20,40,A)');
+
+    // Gentle ambient glow at centre
+    const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, R*0.55);
+    grad.addColorStop(0, 'rgba(232,25,44,0.06)');
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Slow, varied rotation speeds for organic feel
+    rotY += 0.0028;
+    rotX += 0.0011;
+    rotZ += 0.0006;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── STEPS ──
+const steps=[
+  {t:'Preparar bancada',d:'Superfície limpa, antiestática. Desembalar e verificar todas as peças.'},
+  {t:'Instalar CPU na Motherboard',d:'Alinhar triângulo do CPU com o socket. Baixar alavanca sem forçar.'},
+  {t:'Aplicar pasta térmica',d:'Grão de arroz no centro do CPU. Não espalhar manualmente.'},
+  {t:'Instalar cooler do CPU',d:'Fixar com parafusos em X (cruzado). Ligar cabo do ventilador ao CPU_FAN.'},
+  {t:'Instalar RAM nos slots',d:'Slots A2+B2 para dual-channel. Encaixar com pressão até ouvir clique.'},
+  {t:'Instalar Motherboard na caixa',d:'Montar espelho I/O. Fixar com os 9 parafusos de suporte.'},
+  {t:'Instalar PSU',d:'Bay inferior traseira. Fixar 4 parafusos. Cabo principal 24-pin na motherboard.'},
+  {t:'Instalar SSD NVMe',d:'Slot M.2_1. Inserir a 30°, baixar e parafusar com parafuso M.2.'},
+  {t:'Instalar GPU',d:'Slot PCIe x16 #1. Encaixar e fixar parafuso na caixa. Ligar cabos PCIe da PSU.'},
+  {t:'Gestão de cabos e POST',d:'Organizar cabos com abraçadeiras. Ligar monitor e teclado. Testar POST.'},
+];
+document.getElementById('steps-list').innerHTML=steps.map((s,i)=>`
+  <div class="step-item">
+    <div class="step-num">${i+1}</div>
+    <div class="step-content"><strong>${s.t}</strong><span>${s.d}</span></div>
+  </div>`).join('');
+
+// ── CHECKLIST ──
+const chks=['Pulseira antiestática usada','CPU instalado corretamente','Pasta térmica aplicada','Cooler instalado e ligado','RAM nos slots corretos (A2+B2)','Motherboard fixada na caixa','PSU montada e cabo 24-pin ligado','Cabos CPU 8-pin ligados','SSD NVMe instalado','GPU encaixada e parafusada','Cabos PCIe da GPU ligados','Monitor e teclado ligados'];
+let chkDone=new Set();
+function buildChecklist(){
+  document.getElementById('chk-list').innerHTML=chks.map((c,i)=>`
+    <label class="chk-item" id="chki${i}">
+      <input type="checkbox" onchange="toggleChk(${i})"> ${c}
+    </label>`).join('');
+}
+function toggleChk(i){
+  if(chkDone.has(i))chkDone.delete(i);else chkDone.add(i);
+  document.getElementById('chki'+i).classList.toggle('done',chkDone.has(i));
+  const pct=Math.round(chkDone.size/chks.length*100);
+  document.getElementById('chk-fill').style.width=pct+'%';
+  document.getElementById('chk-lbl').textContent=`${chkDone.size} / ${chks.length} concluídos`;
+}
+buildChecklist();
+
+// ── SO REQUIREMENTS TABS ──
+const soReqs={
+  win11:{
+    name:'Windows 11',
+    rows:[
+      {l:'CPU mín. — 1 GHz, 2 cores 64-bit',r:'Rec.: i5 / Ryzen 5',w:70},
+      {l:'RAM mín. — 4 GB',r:'Rec.: 16 GB',w:75},
+      {l:'Storage mín. — 64 GB',r:'Rec.: 512 GB SSD',w:65},
+      {l:'UEFI com Secure Boot',r:'Obrigatório',w:100},
+      {l:'TPM 2.0',r:'Obrigatório',w:100},
+    ],
+    note:'<strong>TPM 2.0</strong> (Trusted Platform Module) é um chip de segurança que armazena chaves criptográficas. Em CPUs recentes está integrado (fTPM/PTT) e tem de ser ativado na BIOS/UEFI antes de instalar.'
+  },
+  ubuntu:{
+    name:'Ubuntu 24.04 LTS',
+    rows:[
+      {l:'CPU mín. — 2 GHz dual-core 64-bit',r:'Rec.: 4 cores',w:60},
+      {l:'RAM mín. — 4 GB (2 GB para servidor)',r:'Rec.: 8 GB',w:70},
+      {l:'Storage mín. — 25 GB',r:'Rec.: 50 GB SSD',w:55},
+      {l:'Acesso à internet',r:'Recomendado',w:60},
+      {l:'TPM 2.0',r:'Não obrigatório',w:30},
+    ],
+    note:'<strong>Ubuntu</strong> distribui-se gratuitamente em ISO direto do canonical.com. Versões LTS recebem 5 anos de atualizações de segurança. Aceita arranque BIOS legacy ou UEFI.'
+  },
+  mint:{
+    name:'Linux Mint 22 Wilma',
+    rows:[
+      {l:'CPU mín. — 1 GHz dual-core 64-bit',r:'Rec.: 2 GHz quad-core',w:55},
+      {l:'RAM mín. — 2 GB',r:'Rec.: 4 GB+',w:50},
+      {l:'Storage mín. — 20 GB',r:'Rec.: 100 GB',w:50},
+      {l:'GPU compatível com 1024×768',r:'Rec.: aceleração 3D',w:65},
+      {l:'TPM 2.0',r:'Não obrigatório',w:30},
+    ],
+    note:'<strong>Linux Mint</strong> é leve, ideal para reaproveitar PCs antigos. Interface Cinnamon é familiar para quem vem do Windows. Baseia-se em Ubuntu LTS.'
+  },
+  fedora:{
+    name:'Fedora Workstation 41',
+    rows:[
+      {l:'CPU mín. — 2 GHz dual-core 64-bit',r:'Rec.: 4 cores recente',w:65},
+      {l:'RAM mín. — 2 GB',r:'Rec.: 8 GB+',w:60},
+      {l:'Storage mín. — 20 GB',r:'Rec.: 40 GB SSD',w:55},
+      {l:'GNOME (acel. gráfica)',r:'Recomendado',w:75},
+      {l:'TPM 2.0',r:'Recomendado p/ encriptação',w:60},
+    ],
+    note:'<strong>Fedora</strong> é a distro de referência do Red Hat — sempre com kernel e pacotes mais recentes. Lançamentos a cada 6 meses. Boa opção para developers que querem ferramentas atuais.'
+  },
+  macos:{
+    name:'macOS 15 Sequoia',
+    rows:[
+      {l:'CPU — Apple Silicon (M1+) ou Intel 2018+',r:'Rec.: M2 ou superior',w:80},
+      {l:'RAM mín. — 8 GB',r:'Rec.: 16 GB+',w:80},
+      {l:'Storage mín. — 25 GB livres',r:'Rec.: 100 GB',w:60},
+      {l:'macOS prévio para upgrade',r:'macOS 12+',w:70},
+      {l:'Apenas hardware Apple',r:'Obrigatório',w:100},
+    ],
+    note:'<strong>macOS</strong> só corre oficialmente em hardware Apple. A transição para Apple Silicon (chips ARM próprios) começou em 2020 com o M1; modelos Intel mais antigos vão deixando de ser suportados a cada nova versão.'
+  }
+};
+function showSoReq(id){
+  const so=soReqs[id];
+  if(!so)return;
+  // Update tabs active state
+  document.querySelectorAll('.so-req-tab').forEach(t=>t.classList.remove('active'));
+  const tabs=document.querySelectorAll('.so-req-tab');
+  ['win11','ubuntu','mint','fedora','macos'].forEach((k,i)=>{
+    if(k===id&&tabs[i])tabs[i].classList.add('active');
+  });
+  // Render rows
+  const body=document.getElementById('so-req-body');
+  body.innerHTML=so.rows.map(r=>`
+    <div class="sb"><div class="sb-label"><span>${r.l}</span><span>${r.r}</span></div><div class="sb-track"><div class="sb-fill" style="width:${r.w}%"></div></div></div>
+  `).join('')+`<div class="co" style="margin-top:14px">${so.note}</div>`;
+}
+showSoReq('win11');
+
+// ══════════════════════════════════════════════════
+// ── SIMULADOR — DRAG & DROP, BUILD FROM SCRATCH ──
+// ══════════════════════════════════════════════════
+let simInitialized=false;
+let renderer,scene,camera;
+let orbitDragging=false,orbitPrev={x:0,y:0};
+let cameraTheta=0.5,cameraPhi=0.85,cameraRadius=24;
+let simInst3d=[],simNext3d=1,wrongInstalls=0;
+let part3dMeshes={};
+let monScreenMat=null, monState='off';
+let fanAngle=0;
+let draggingPartId=null;
+const ghost=()=>document.getElementById('drag-ghost');
+
+// Build sequence:
+// Phase 1 (outside case): mobo on bench → CPU → cooler → RAM → SSD on the mobo
+// Phase 2 (drag): the assembled mobo card becomes draggable — drop on case to install
+// Phase 3 (in case): PSU into case → GPU into PCIe slot
+// Phase 4: click Power button on case
+const parts3d=[
+  {id:'mobo',    n:'Motherboard',           s:'ASUS ROG STRIX Z790-F',       o:1, hint:'Coloca a motherboard na bancada (fora do gabinete)', phase:'bench'},
+  {id:'cpu',     n:'Processador CPU',       s:'Intel Core i7-14700K',        o:2, hint:'Encaixa o CPU no socket LGA1700 da motherboard', phase:'bench'},
+  {id:'cooler',  n:'Cooler CPU',            s:'Noctua NH-D15',               o:3, hint:'Coloca o cooler por cima do CPU', phase:'bench'},
+  {id:'ram',     n:'Memória RAM DDR5',      s:'32GB (2×16) 6000MHz',         o:4, hint:'Insere os 2 pentes nos slots A2 e B2', phase:'bench'},
+  {id:'ssd',     n:'SSD NVMe M.2',          s:'Samsung 990 Pro 1TB',         o:5, hint:'Encaixa o SSD no slot M.2 da motherboard', phase:'bench'},
+  {id:'assembled', n:'Motherboard montada', s:'Arrasta para dentro do gabinete', o:6, hint:'Arrasta a motherboard montada da bancada para o gabinete', phase:'transfer'},
+  {id:'psu',     n:'Fonte Alimentação',     s:'Corsair RM850x 80+ Gold',     o:7, hint:'A fonte vai no compartimento inferior do gabinete', phase:'case'},
+  {id:'gpu',     n:'Placa Gráfica GPU',     s:'NVIDIA RTX 4070 Ti Super',    o:8, hint:'Encaixa a GPU no slot PCIe x16', phase:'case'},
+];
+
+// ─────────────────────────────────────────
+// PART MESH BUILDERS — used both in main scene AND in mini previews
+// Each returns a THREE.Group ready to be placed.
+// ─────────────────────────────────────────
+function buildPartMesh(id){
+  const group=new THREE.Group();
+
+  if(id==='mobo'){
+    // ── Motherboard — detailed PCB with traces, capacitors, sockets, heatsinks ──
+    const pcbMat=new THREE.MeshPhongMaterial({color:0x1a4d20,shininess:30,specular:0x224422});
+    const pcb=new THREE.Mesh(new THREE.BoxGeometry(4,0.15,5),pcbMat);
+    group.add(pcb);
+
+    // Mounting holes (corners + center)
+    const screwMat=new THREE.MeshPhongMaterial({color:0x888888,shininess:120,specular:0xffffff});
+    const screwPositions=[[-1.8,-2.3],[1.8,-2.3],[-1.8,2.3],[1.8,2.3],[0,0],[-1.8,0],[1.8,0]];
+    screwPositions.forEach(([sx,sz])=>{
+      const s=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.18,12),screwMat);
+      s.position.set(sx,0.1,sz);group.add(s);
+    });
+
+    // Gold/copper traces — multiple parallel lines
+    const traceMat=new THREE.LineBasicMaterial({color:0xc9a047,linewidth:1});
+    for(let i=0;i<14;i++){
+      const z=-2.4+i*0.34;
+      const pts=[new THREE.Vector3(-1.9,0.085,z),new THREE.Vector3(1.9,0.085,z)];
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),traceMat));
+    }
+    for(let i=0;i<10;i++){
+      const x=-1.8+i*0.4;
+      const pts=[new THREE.Vector3(x,0.085,-2.4),new THREE.Vector3(x,0.085,2.4)];
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),traceMat));
+    }
+
+    // CPU socket (LGA1700-style — black square)
+    const sockBase=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.05,1.2),new THREE.MeshPhongMaterial({color:0x0a0a0a,shininess:80}));
+    sockBase.position.set(-0.2,0.105,-0.8);group.add(sockBase);
+    // Socket retention frame (metal bracket)
+    const retMat=new THREE.MeshPhongMaterial({color:0x666666,shininess:120,specular:0xcccccc});
+    const ret1=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.08,0.1),retMat);
+    ret1.position.set(-0.2,0.16,-0.2);group.add(ret1);
+    const ret2=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.08,0.1),retMat);
+    ret2.position.set(-0.2,0.16,-1.4);group.add(ret2);
+    // Socket lever
+    const lever=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,1.4,8),new THREE.MeshPhongMaterial({color:0x888888,shininess:100}));
+    lever.rotation.z=Math.PI/2;lever.position.set(-0.2,0.18,-0.1);group.add(lever);
+
+    // Capacitors around CPU (cylindrical caps)
+    const capMat=new THREE.MeshPhongMaterial({color:0x222222,shininess:60});
+    const capTopMat=new THREE.MeshPhongMaterial({color:0xaaaaaa,shininess:120});
+    const capPositions=[[-1.5,-0.8],[-1.5,-0.4],[-1.5,0],[1.0,-1.6],[1.0,-1.2],[-0.2,-1.7],[0.4,-1.7],[1.0,-0.6],[-0.5,1.5],[0.5,1.5],[-1.4,1.6],[1.4,1.6]];
+    capPositions.forEach(([cx,cz])=>{
+      const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.3,12),capMat);
+      cap.position.set(cx,0.225,cz);group.add(cap);
+      const capTop=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.02,12),capTopMat);
+      capTop.position.set(cx,0.385,cz);group.add(capTop);
+    });
+
+    // RAM slots (4 DIMM, alternating black/grey for A1/A2/B1/B2)
+    for(let i=0;i<4;i++){
+      const rs=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.16,2.4),new THREE.MeshPhongMaterial({color:i%2===0?0x1a1a1a:0x444444,shininess:40}));
+      rs.position.set(1.1+i*0.32,0.155,0.3);group.add(rs);
+      // Slot latches at both ends
+      const lat1=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.18,0.12),new THREE.MeshPhongMaterial({color:i%2===0?0x222222:0x555555}));
+      lat1.position.set(1.1+i*0.32,0.16,-0.92);group.add(lat1);
+      const lat2=lat1.clone();lat2.position.z=1.52;group.add(lat2);
+    }
+
+    // PCIe x16 slot (long black slot)
+    const ps=new THREE.Mesh(new THREE.BoxGeometry(3.2,0.12,0.28),new THREE.MeshPhongMaterial({color:0x000000,shininess:50}));
+    ps.position.set(0.3,0.135,1.2);group.add(ps);
+    // PCIe latch
+    const psLatch=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.18,0.18),new THREE.MeshPhongMaterial({color:0x222222}));
+    psLatch.position.set(1.95,0.16,1.2);group.add(psLatch);
+
+    // Smaller PCIe x4 slot
+    const ps2=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.1,0.22),new THREE.MeshPhongMaterial({color:0x000000}));
+    ps2.position.set(0,0.125,2.0);group.add(ps2);
+
+    // VRM heatsink (top-left, finned)
+    const vrmMat=new THREE.MeshPhongMaterial({color:0x3a3a3a,shininess:90,specular:0x888888});
+    for(let f=0;f<6;f++){
+      const fin=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.45,0.06),vrmMat);
+      fin.position.set(-1.65,0.3,-2.05+f*0.18);group.add(fin);
+    }
+    const vrmBase=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.1,1.2),vrmMat);
+    vrmBase.position.set(-1.65,0.13,-1.5);group.add(vrmBase);
+
+    // Chipset heatsink (large square, lower-right with branded look)
+    const chipMat=new THREE.MeshPhongMaterial({color:0x202020,shininess:80,specular:0x666666});
+    const chip=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.22,1.0),chipMat);
+    chip.position.set(0.3,0.21,2.5);group.add(chip);
+    // Chipset accent stripe (red)
+    const accent=new THREE.Mesh(new THREE.BoxGeometry(1.02,0.04,0.18),new THREE.MeshPhongMaterial({color:0xcc1a1a,emissive:0x220a0a,shininess:60}));
+    accent.position.set(0.3,0.26,2.7);group.add(accent);
+
+    // M.2 SSD slot (thin slot for the NVMe stick)
+    const m2slot=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.08,1.6),new THREE.MeshPhongMaterial({color:0x111111}));
+    m2slot.position.set(-1.4,0.115,0.9);group.add(m2slot);
+    // M.2 standoff
+    const standoff=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.12,8),screwMat);
+    standoff.position.set(-1.4,0.13,1.65);group.add(standoff);
+
+    // I/O shield (back panel — top of mobo when vertical)
+    const ioMat=new THREE.MeshPhongMaterial({color:0xaaaaaa,shininess:120,specular:0xffffff});
+    const io=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.55,0.12),ioMat);
+    io.position.set(-0.6,0.35,-2.55);group.add(io);
+    // I/O ports (USB, audio, etc.) — small dark boxes
+    const portMat=new THREE.MeshPhongMaterial({color:0x111111});
+    [-1.4,-1.0,-0.6,-0.2,0.2,0.6].forEach(px=>{
+      const port=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.18,0.08),portMat);
+      port.position.set(px,0.4,-2.51);group.add(port);
+    });
+    // Audio ports (round, colorful)
+    [[ -1.7, 0xcc1a1a],[-1.7, 0x1a8aa0]].forEach(([px,col],i)=>{
+      const audio=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.06,12),new THREE.MeshPhongMaterial({color:col}));
+      audio.rotation.x=Math.PI/2;audio.position.set(px,0.25-i*0.18,-2.5);group.add(audio);
+    });
+
+    // 24-pin power connector (right side, white)
+    const pwr=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.3,1.2),new THREE.MeshPhongMaterial({color:0xeeeeee,shininess:70}));
+    pwr.position.set(1.85,0.225,-0.5);group.add(pwr);
+
+  } else if(id==='cpu'){
+    // ── CPU — square IHS with realistic markings ──
+    const base=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.05,1.05),new THREE.MeshPhongMaterial({color:0x0a3a14,shininess:20}));
+    group.add(base);
+    // IHS — heat spreader (silver, polished)
+    const ihs=new THREE.Mesh(new THREE.BoxGeometry(0.86,0.08,0.86),new THREE.MeshPhongMaterial({color:0xc8c8c8,shininess:180,specular:0xffffff,reflectivity:0.8}));
+    ihs.position.y=0.06;group.add(ihs);
+    // IHS notches at corners (alignment cut)
+    const notchMat=new THREE.MeshPhongMaterial({color:0x222222});
+    for(let nx=-1;nx<=1;nx+=2){
+      for(let nz=-1;nz<=1;nz+=2){
+        const notch=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.04,0.12),notchMat);
+        notch.position.set(nx*0.4,0.105,nz*0.4);group.add(notch);
+      }
+    }
+    // Engraved label — dark rectangle with model text effect
+    const lbl=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.005,0.18),new THREE.MeshPhongMaterial({color:0x0a0a0a}));
+    lbl.position.y=0.105;group.add(lbl);
+    // Pin grid array on bottom (gold dots — barely visible from above)
+    const pgaMat=new THREE.MeshPhongMaterial({color:0xc9a047,shininess:100});
+    for(let px=-3;px<=3;px++){
+      for(let pz=-3;pz<=3;pz++){
+        if((px+pz)%2===0)continue;
+        const pin=new THREE.Mesh(new THREE.SphereGeometry(0.022,4,4),pgaMat);
+        pin.position.set(px*0.13,-0.03,pz*0.13);group.add(pin);
+      }
+    }
+
+  } else if(id==='cooler'){
+    // ── CPU Cooler — Noctua-style tower with twin towers + fan ──
+    // Base (copper plate)
+    const baseCopper=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.1,1.4),new THREE.MeshPhongMaterial({color:0xb87333,shininess:140,specular:0xffaa66}));
+    group.add(baseCopper);
+    // Heat pipes (copper tubes going from base up through fins)
+    const pipeMat=new THREE.MeshPhongMaterial({color:0xc77a33,shininess:160,specular:0xffcc88});
+    for(let p=0;p<4;p++){
+      const pipe=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,1.6,12),pipeMat);
+      pipe.position.set(-0.5+p*0.33,0.85,0);group.add(pipe);
+    }
+    // Aluminum fin stack (many thin fins)
+    const finMat=new THREE.MeshPhongMaterial({color:0xdddddd,shininess:100,specular:0xffffff});
+    for(let i=0;i<22;i++){
+      const fin=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.85,0.04),finMat);
+      fin.position.set(0,1.0,-0.65+i*0.06);group.add(fin);
+    }
+    // Top cover plate
+    const top=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.04,1.4),finMat);
+    top.position.y=1.45;group.add(top);
+
+    // Fan group (will spin) — circular Noctua-brown fan
+    const fanGroup=new THREE.Group();
+    // Fan frame (square housing)
+    const frame=new THREE.Mesh(new THREE.BoxGeometry(1.45,0.18,1.45),new THREE.MeshPhongMaterial({color:0x6b4226,shininess:40}));
+    fanGroup.add(frame);
+    // Inner ring (where blades spin)
+    const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.16,24,1,true),new THREE.MeshPhongMaterial({color:0x4a2e1a,side:THREE.DoubleSide}));
+    fanGroup.add(ring);
+    // Spinner (everything that rotates)
+    const spinner=new THREE.Group();
+    fanGroup.add(spinner);
+    // Hub
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.18,16),new THREE.MeshPhongMaterial({color:0x2a1e10,shininess:60}));
+    spinner.add(hub);
+    // Hub label dot
+    const hubLbl=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.02,16),new THREE.MeshPhongMaterial({color:0xc9a047,shininess:120}));
+    hubLbl.position.y=0.09;spinner.add(hubLbl);
+    // Blades — curved-looking via stretched boxes
+    for(let b=0;b<9;b++){
+      const blade=new THREE.Mesh(new THREE.BoxGeometry(0.45,0.05,0.18),new THREE.MeshPhongMaterial({color:0xe6c8a0,shininess:60}));
+      const angle=b*(Math.PI*2/9);
+      blade.position.set(Math.cos(angle)*0.36,0,Math.sin(angle)*0.36);
+      blade.rotation.y=angle+0.5;
+      spinner.add(blade);
+    }
+    fanGroup.position.set(0,1.0,0.85);
+    fanGroup.rotation.x=Math.PI/2;
+    group.add(fanGroup);
+    group.userData.fan=spinner;
+
+  } else if(id==='ram'){
+    // ── RAM — 2 DDR5 sticks with proper PCB shape, heat spreader and chips ──
+    for(let s=0;s<2;s++){
+      const stick=new THREE.Group();
+      // PCB — green DIMM
+      const pcb=new THREE.Mesh(new THREE.BoxGeometry(0.18,1.2,2.6),new THREE.MeshPhongMaterial({color:0x051a0a,shininess:25}));
+      stick.add(pcb);
+      // Notch in PCB (key) — small cut at bottom
+      const notch=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.1,0.16),new THREE.MeshPhongMaterial({color:0x000000}));
+      notch.position.set(0,-0.55,0);stick.add(notch);
+      // PCB pins (gold edge connector)
+      const pinsMat=new THREE.MeshPhongMaterial({color:0xc9a047,shininess:150});
+      for(let p=0;p<28;p++){
+        const pin=new THREE.Mesh(new THREE.BoxGeometry(0.21,0.05,0.06),pinsMat);
+        pin.position.set(0,-0.55,-1.1+p*0.082);stick.add(pin);
+      }
+      // Heat spreader — tall aluminum cover (top portion)
+      const hs=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.95,2.65),new THREE.MeshPhongMaterial({color:0xc91e1e,shininess:120,specular:0xff6666}));
+      hs.position.y=0.2;stick.add(hs);
+      // Heat spreader top edge (fins/dips for branding)
+      const hsTop=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.04,2.65),new THREE.MeshPhongMaterial({color:0x222222}));
+      hsTop.position.y=0.7;stick.add(hsTop);
+      // Brand stripe across heat spreader
+      const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.18,0.6),new THREE.MeshPhongMaterial({color:0x000000,shininess:80}));
+      stripe.position.set(0,0.3,0);stick.add(stripe);
+      // RGB strip on top
+      const rgb=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.06,2.4),new THREE.MeshPhongMaterial({color:0x222244,emissive:0x000000}));
+      rgb.position.y=0.71;stick.add(rgb);
+
+      stick.position.x=s*0.32;
+      group.add(stick);
+    }
+
+  } else if(id==='psu'){
+    // ── PSU — solid metal box with mesh fan grille, sticker and modular ports ──
+    const box=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.6,2.4),new THREE.MeshPhongMaterial({color:0x1a1a1a,shininess:50,specular:0x444444}));
+    group.add(box);
+    // Side sticker (Corsair-orange)
+    const stk=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.7,0.04),new THREE.MeshPhongMaterial({color:0xee7000,shininess:30}));
+    stk.position.set(0,0.18,1.22);group.add(stk);
+    // Sticker text band (dark)
+    const band=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.18,0.05),new THREE.MeshPhongMaterial({color:0x111111}));
+    band.position.set(0,-0.05,1.225);group.add(band);
+    // 80+ Gold badge (small gold square)
+    const badge=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.22,0.02),new THREE.MeshPhongMaterial({color:0xc9a047,shininess:140,specular:0xffeebb}));
+    badge.position.set(-0.7,-0.4,1.225);group.add(badge);
+    // Bottom fan grille (large mesh circle)
+    const grilleMat=new THREE.MeshPhongMaterial({color:0x222222,wireframe:true});
+    const grille=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,0.04,32),grilleMat);
+    grille.position.set(0,-0.82,0);group.add(grille);
+    // Modular cable connectors (back of PSU)
+    const connMat=new THREE.MeshPhongMaterial({color:0x000000});
+    for(let cy=0;cy<2;cy++){
+      for(let cx=0;cx<3;cx++){
+        const conn=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.18,0.05),connMat);
+        conn.position.set(-0.7+cx*0.7,0.15-cy*0.4,-1.22);group.add(conn);
+      }
+    }
+    // Power switch (rocker)
+    const sw=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.18,0.05),new THREE.MeshPhongMaterial({color:0xcc1a1a}));
+    sw.position.set(0.85,-0.5,-1.22);group.add(sw);
+    // Power input (kettle plug)
+    const pin=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.22,0.06),new THREE.MeshPhongMaterial({color:0x222222}));
+    pin.position.set(-1.0,-0.5,-1.22);group.add(pin);
+
+  } else if(id==='ssd'){
+    // ── M.2 NVMe SSD — small green PCB with NAND chips and label ──
+    const board=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.06,1.6),new THREE.MeshPhongMaterial({color:0x0a4a1a,shininess:30}));
+    group.add(board);
+    // Edge connector (gold pins)
+    const edgeMat=new THREE.MeshPhongMaterial({color:0xc9a047,shininess:150});
+    for(let p=0;p<14;p++){
+      const pin=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.04,0.05),edgeMat);
+      pin.position.set(0,0,-0.7+p*0.045);group.add(pin);
+    }
+    // NAND chips (3 black square chips)
+    const chipMat=new THREE.MeshPhongMaterial({color:0x111111,shininess:60,specular:0x444444});
+    [-0.4,0.0,0.4].forEach(z=>{
+      const chip=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.08,0.32),chipMat);
+      chip.position.set(0,0.07,z);group.add(chip);
+    });
+    // Controller chip (smaller, with branding accent)
+    const ctrl=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.09,0.22),new THREE.MeshPhongMaterial({color:0x1a1a3a,shininess:80}));
+    ctrl.position.set(0,0.075,0.65);group.add(ctrl);
+    // Brand label on controller
+    const ctrlLbl=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.005,0.16),new THREE.MeshPhongMaterial({color:0x66aaff}));
+    ctrlLbl.position.set(0,0.121,0.65);group.add(ctrlLbl);
+
+  } else if(id==='gpu'){
+    // ── GPU — large card with shroud, twin fans, RGB strip, IO bracket ──
+    // PCB (the actual circuit board)
+    const pcb=new THREE.Mesh(new THREE.BoxGeometry(4.0,0.18,1.4),new THREE.MeshPhongMaterial({color:0x050510,shininess:30}));
+    pcb.position.y=-0.05;group.add(pcb);
+
+    // Main shroud (the visible cooler housing — typically dark metal)
+    const shroudMat=new THREE.MeshPhongMaterial({color:0x1a1a1a,shininess:50,specular:0x444444});
+    const shroud=new THREE.Mesh(new THREE.BoxGeometry(3.9,0.7,1.36),shroudMat);
+    shroud.position.y=0.4;group.add(shroud);
+    // Shroud accent bevel (top)
+    const bevel=new THREE.Mesh(new THREE.BoxGeometry(3.85,0.06,1.34),new THREE.MeshPhongMaterial({color:0x2a2a2a,shininess:100,specular:0x666666}));
+    bevel.position.y=0.78;group.add(bevel);
+    // Shroud silver strip / brand line
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.08,0.02),new THREE.MeshPhongMaterial({color:0xaaaaaa,shininess:140,specular:0xffffff}));
+    strip.position.set(0.3,0.4,0.69);group.add(strip);
+
+    // Twin fans (will spin)
+    const fansGroup=new THREE.Group();
+    for(let fi=0;fi<2;fi++){
+      const fanX=-0.95+fi*1.9;
+      // Fan frame (recessed cylinder)
+      const fanRecess=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.05,24),new THREE.MeshPhongMaterial({color:0x0a0a0a}));
+      fanRecess.rotation.x=Math.PI/2;fanRecess.position.set(fanX,0.4,0.69);
+      group.add(fanRecess);
+      // Fan ring
+      const fr=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.1,24),new THREE.MeshPhongMaterial({color:0x222222,shininess:60}));
+      fr.rotation.x=Math.PI/2;fr.position.set(fanX,0.4,0.7);
+      fansGroup.add(fr);
+      // Fan hub
+      const fanHub=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.12,12),new THREE.MeshPhongMaterial({color:0x333333,shininess:80}));
+      fanHub.rotation.x=Math.PI/2;fanHub.position.set(fanX,0.4,0.71);
+      fansGroup.add(fanHub);
+      // Brand sticker on hub
+      const fanLbl=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.02,12),new THREE.MeshPhongMaterial({color:0x77cc44,shininess:120}));
+      fanLbl.rotation.x=Math.PI/2;fanLbl.position.set(fanX,0.4,0.78);
+      fansGroup.add(fanLbl);
+      // Blades (9 curved-looking)
+      const bladeGroup=new THREE.Group();
+      bladeGroup.userData.isBlades=true;
+      bladeGroup.position.set(fanX,0.4,0.72);
+      for(let b=0;b<9;b++){
+        const angle=b*(Math.PI*2/9);
+        const bl=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.04,0.1),new THREE.MeshPhongMaterial({color:0x666666,shininess:80,specular:0xaaaaaa}));
+        bl.position.set(Math.cos(angle)*0.28,Math.sin(angle)*0.28,0);
+        bl.rotation.z=angle;
+        bladeGroup.add(bl);
+      }
+      fansGroup.add(bladeGroup);
+    }
+    group.add(fansGroup);
+    group.userData.fans=fansGroup;
+
+    // RGB accent strip along the side
+    const rgbMat=new THREE.MeshPhongMaterial({color:0x333344,emissive:0x111122,shininess:80});
+    const rgb=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.1,0.06),rgbMat);
+    rgb.position.set(0,0.78,-0.65);group.add(rgb);
+    group.userData.rgb=rgbMat;
+
+    // Backplate (back of GPU)
+    const bp=new THREE.Mesh(new THREE.BoxGeometry(3.9,0.03,1.34),new THREE.MeshPhongMaterial({color:0x222222,shininess:80,specular:0x666666}));
+    bp.position.y=-0.16;group.add(bp);
+
+    // I/O bracket (the metal piece with display ports)
+    const bracketMat=new THREE.MeshPhongMaterial({color:0xaaaaaa,shininess:140,specular:0xffffff});
+    const bracket=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.85,1.3),bracketMat);
+    bracket.position.set(-2.0,0.3,0);group.add(bracket);
+    // Display ports on bracket — 3 DisplayPort + 1 HDMI
+    const portMat=new THREE.MeshPhongMaterial({color:0x111111});
+    [-0.4,-0.13,0.13,0.4].forEach((py,i)=>{
+      const port=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.18,i===3?0.2:0.24),portMat);
+      port.position.set(-2.06,py,0);group.add(port);
+    });
+
+    // PCIe power connectors on top
+    const powerMat=new THREE.MeshPhongMaterial({color:0x111111});
+    [0.8,1.4].forEach(px=>{
+      const pwr=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.2,0.6),powerMat);
+      pwr.position.set(px,0.85,-0.25);group.add(pwr);
+    });
+
+    // PCIe edge connector (gold pins on bottom)
+    const pcieEdgeMat=new THREE.MeshPhongMaterial({color:0xc9a047,shininess:150});
+    const pcieEdge=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.05,0.2),pcieEdgeMat);
+    pcieEdge.position.set(0.3,-0.16,-0.4);group.add(pcieEdge);
+  }
+
+  return group;
+}
+
+// ─────────────────────────────────────────
+// MINI PREVIEWS — each part on the bench has a tiny 3D scene
+// ─────────────────────────────────────────
+const miniRenderers=[];
+let shelfOrder=parts3d.map(p=>p.id); // order in which they're shown on the bench panel
+function shuffleShelf(){
+  // Fisher–Yates shuffle of shelfOrder
+  for(let i=shelfOrder.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shelfOrder[i],shelfOrder[j]]=[shelfOrder[j],shelfOrder[i]];
+  }
+}
+function buildShelf3d(){
+  // Stop existing animations
+  miniRenderers.forEach(m=>m.stop=true);
+  miniRenderers.length=0;
+
+  // Render parts in the (possibly-shuffled) shelf order
+  const ordered=shelfOrder.map(id=>parts3d.find(p=>p.id===id)).filter(Boolean);
+  document.getElementById('shelf3d').innerHTML=ordered.map(p=>{
+    const isInstalled=simInst3d.includes(p.id);
+    const isTransfer=p.phase==='transfer';
+    return `
+    <div class="part-item${isInstalled?' installed':''}${isTransfer?' part-transfer':''}"
+         id="pi3d-${p.id}"
+         draggable="${!isInstalled}"
+         ${isInstalled?`onclick="removePart('${p.id}')"`:''}
+         ondragstart="startDrag(event,'${p.id}')"
+         ondragend="endDrag(event)"
+         title="${isInstalled?'Clica para remover':'Arrasta para o gabinete'}">
+      ${isTransfer?`<div class="part-mini part-mini-transfer"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 11V8.5a2.5 2.5 0 0 0-5 0V13M9 13v-1.5a2.5 2.5 0 0 0-5 0V18a4 4 0 0 0 4 4h5.5a4.5 4.5 0 0 0 4.5-4.5V13a2.5 2.5 0 0 0-5 0M19 13v-1.5a2.5 2.5 0 0 0-5 0V13"/></svg></div>`:`<div class="part-mini" id="mini-${p.id}"></div>`}
+      <div class="pi-info">
+        <strong>${p.n}</strong>
+        <span>${p.s}</span>
+      </div>
+      ${isInstalled?'<span class="part-remove-x">×</span>':''}
+    </div>`;}).join('');
+
+  // Build a tiny 3D preview inside each .part-mini (skip transfer step)
+  parts3d.forEach(p=>{
+    if(p.phase==='transfer')return;
+    const wrap=document.getElementById('mini-'+p.id);
+    if(!wrap)return;
+    const c=document.createElement('canvas');
+    c.width=128;c.height=96;
+    wrap.appendChild(c);
+    const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+    r.setSize(64,48,false);
+    r.setPixelRatio(2);
+    const s=new THREE.Scene();
+    const cam=new THREE.PerspectiveCamera(35,64/48,0.1,50);
+    s.add(new THREE.AmbientLight(0xffffff,0.55));
+    const l1=new THREE.DirectionalLight(0xffffff,1.1);l1.position.set(3,4,3);s.add(l1);
+    const l2=new THREE.DirectionalLight(0x88aaff,0.4);l2.position.set(-3,2,-2);s.add(l2);
+    // Add the part
+    const mesh=buildPartMesh(p.id);
+    // scale + frame the part for the small canvas
+    const bbox=new THREE.Box3().setFromObject(mesh);
+    const size=bbox.getSize(new THREE.Vector3());
+    const center=bbox.getCenter(new THREE.Vector3());
+    const maxDim=Math.max(size.x,size.y,size.z);
+    const scale=2.4/maxDim;
+    mesh.scale.setScalar(scale);
+    mesh.position.sub(center.multiplyScalar(scale));
+    s.add(mesh);
+    cam.position.set(2.5,2.0,2.8);cam.lookAt(0,0,0);
+
+    const state={r,s,cam,mesh,stop:false,angle:0};
+    miniRenderers.push(state);
+    (function loop(){
+      if(state.stop)return;
+      state.angle+=0.012;
+      mesh.rotation.y=state.angle;
+      r.render(s,cam);
+      requestAnimationFrame(loop);
+    })();
+  });
+}
+
+function startDrag(e,id){
+  if(simInst3d.includes(id)){e.preventDefault();return;}
+  draggingPartId=id;
+  const p=parts3d.find(x=>x.id===id);
+  const g=ghost();
+  g.textContent=p.n;
+  g.style.display='block';
+  e.dataTransfer.setDragImage(new Image(),0,0);
+  e.dataTransfer.effectAllowed='move';
+}
+function endDrag(){
+  draggingPartId=null;
+  ghost().style.display='none';
+}
+
+// ─────────────────────────────────────────
+// MAIN 3D SCENE
+// ─────────────────────────────────────────
+function initSim3d(){
+  if(simInitialized)return;
+  simInitialized=true;
+  shuffleShelf();
+  buildShelf3d();
+
+  const wrap=document.getElementById('canvas-wrap');
+  const W=wrap.clientWidth||800, H=560;
+  renderer=new THREE.WebGLRenderer({canvas:document.getElementById('sim-canvas'),antialias:true});
+  renderer.setSize(W,H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0x05050a,1);
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x05050a,0.025);
+
+  camera=new THREE.PerspectiveCamera(40,W/H,0.1,300);
+  updateCameraPos();
+
+  // Lights — workshop ambience
+  scene.add(new THREE.AmbientLight(0xffffff,0.35));
+  const sun=new THREE.DirectionalLight(0xfff0d8,1.0);
+  sun.position.set(8,16,10);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.camera.left=-20;sun.shadow.camera.right=20;
+  sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
+  scene.add(sun);
+  const fillLight=new THREE.DirectionalLight(0x6699ff,0.35);
+  fillLight.position.set(-10,5,-6);scene.add(fillLight);
+  const rimLight=new THREE.DirectionalLight(0x00ddff,0.25);
+  rimLight.position.set(10,2,-12);scene.add(rimLight);
+
+  buildScene3d();
+
+  // ── ORBIT CONTROLS + RAYCASTER ──
+  const cv=document.getElementById('sim-canvas');
+  const raycaster=new THREE.Raycaster();
+  const ndc=new THREE.Vector2();
+
+  function getPickedPowerBtn(clientX,clientY){
+    if(!part3dMeshes['power_btn'])return null;
+    const rect=cv.getBoundingClientRect();
+    ndc.x=((clientX-rect.left)/rect.width)*2-1;
+    ndc.y=-((clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(ndc,camera);
+    const hits=raycaster.intersectObject(part3dMeshes['power_btn'],false);
+    return hits.length?hits[0]:null;
+  }
+
+  function getPickedMoboAssembly(clientX,clientY){
+    // Mobo assembly is grabbable while the 'assembled' transfer hasn't been done yet,
+    // and there's actually a motherboard on the bench
+    if(simInst3d.includes('assembled'))return null;
+    if(!simInst3d.includes('mobo'))return null;
+    const moboAssembly=part3dMeshes['mobo_assembly'];
+    if(!moboAssembly||moboAssembly.children.length===0)return null;
+    const rect=cv.getBoundingClientRect();
+    ndc.x=((clientX-rect.left)/rect.width)*2-1;
+    ndc.y=-((clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(ndc,camera);
+    const hits=raycaster.intersectObject(moboAssembly,true);
+    return hits.length?hits[0]:null;
+  }
+
+  function getCaseHit(clientX,clientY){
+    const caseGroup=part3dMeshes['case_group'];
+    if(!caseGroup)return null;
+    const rect=cv.getBoundingClientRect();
+    ndc.x=((clientX-rect.left)/rect.width)*2-1;
+    ndc.y=-((clientY-rect.top)/rect.height)*2+1;
+    raycaster.setFromCamera(ndc,camera);
+    const hits=raycaster.intersectObject(caseGroup,true);
+    return hits.length?hits[0]:null;
+  }
+
+  let mouseDownPos={x:0,y:0};
+  let grabbingMobo3d=false;
+  let moboLiftHelper=null;
+
+  cv.addEventListener('mousedown',e=>{
+    if(draggingPartId)return;
+    mouseDownPos={x:e.clientX,y:e.clientY};
+
+    // Check if user is grabbing the assembled mobo to drag it into the case
+    const moboHit=getPickedMoboAssembly(e.clientX,e.clientY);
+    if(moboHit){
+      grabbingMobo3d=true;
+      cv.style.cursor='grabbing';
+      // Lift it visually a little
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      moboLiftHelper={origY:moboAssembly.position.y};
+      moboAssembly.position.y+=0.5;
+      return; // do NOT start orbit
+    }
+
+    orbitDragging=true;orbitPrev={x:e.clientX,y:e.clientY};
+  });
+  cv.addEventListener('touchstart',e=>{
+    if(draggingPartId)return;
+    mouseDownPos={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    const moboHit=getPickedMoboAssembly(e.touches[0].clientX,e.touches[0].clientY);
+    if(moboHit){
+      grabbingMobo3d=true;
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      moboLiftHelper={origY:moboAssembly.position.y};
+      moboAssembly.position.y+=0.5;
+      return;
+    }
+    orbitDragging=true;orbitPrev={x:e.touches[0].clientX,y:e.touches[0].clientY};
+  },{passive:true});
+
+  window.addEventListener('mouseup',e=>{
+    // Released the mobo? Check if dropped on the case
+    if(grabbingMobo3d){
+      const caseHit=getCaseHit(e.clientX,e.clientY);
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      if(caseHit){
+        // Successfully dropped on case
+        grabbingMobo3d=false;
+        moboLiftHelper=null;
+        cv.style.cursor='grab';
+        tryInstallPart('assembled');
+      } else {
+        // Snap back to bench
+        if(moboLiftHelper) moboAssembly.position.y=moboLiftHelper.origY;
+        grabbingMobo3d=false;
+        moboLiftHelper=null;
+        cv.style.cursor='grab';
+        addLog3d('[!] Solta a motherboard sobre o gabinete!','warn');
+      }
+      return;
+    }
+    if(orbitDragging){
+      const moved=Math.abs(e.clientX-mouseDownPos.x)+Math.abs(e.clientY-mouseDownPos.y);
+      if(moved<5 && powerEnabled){
+        const hit=getPickedPowerBtn(e.clientX,e.clientY);
+        if(hit){powerOn3d();}
+      }
+    }
+    orbitDragging=false;
+  });
+  window.addEventListener('touchend',e=>{
+    if(grabbingMobo3d){
+      const t=e.changedTouches[0];
+      const caseHit=t?getCaseHit(t.clientX,t.clientY):null;
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      if(caseHit){
+        grabbingMobo3d=false;
+        moboLiftHelper=null;
+        tryInstallPart('assembled');
+      } else {
+        if(moboLiftHelper) moboAssembly.position.y=moboLiftHelper.origY;
+        grabbingMobo3d=false;
+        moboLiftHelper=null;
+      }
+    }
+    orbitDragging=false;
+  });
+
+  cv.addEventListener('mousemove',e=>{
+    // While grabbing mobo, slide it along desk plane following the cursor
+    if(grabbingMobo3d){
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      const rect=cv.getBoundingClientRect();
+      ndc.x=((e.clientX-rect.left)/rect.width)*2-1;
+      ndc.y=-((e.clientY-rect.top)/rect.height)*2+1;
+      raycaster.setFromCamera(ndc,camera);
+      // Intersect a horizontal plane just above the desk (y = 1.5)
+      const planeY=1.5;
+      const ray=raycaster.ray;
+      if(Math.abs(ray.direction.y)>1e-6){
+        const tParam=(planeY-ray.origin.y)/ray.direction.y;
+        if(tParam>0){
+          const hit=ray.origin.clone().add(ray.direction.clone().multiplyScalar(tParam));
+          moboAssembly.position.x=hit.x;
+          moboAssembly.position.z=hit.z;
+          moboAssembly.position.y=planeY+(moboLiftHelper?0.5:0);
+        }
+      }
+      return;
+    }
+    // Hover cursor: pointer when over power button or grabbable mobo
+    if(!orbitDragging && !draggingPartId){
+      if(powerEnabled){
+        const hit=getPickedPowerBtn(e.clientX,e.clientY);
+        if(hit){cv.style.cursor='pointer';return;}
+      }
+      const moboHit=getPickedMoboAssembly(e.clientX,e.clientY);
+      cv.style.cursor=moboHit?'grab':'default';
+      return;
+    }
+    if(!orbitDragging)return;
+    const dx=e.clientX-orbitPrev.x,dy=e.clientY-orbitPrev.y;
+    cameraTheta-=dx*0.008;cameraPhi=Math.max(0.2,Math.min(1.3,cameraPhi-dy*0.008));
+    orbitPrev={x:e.clientX,y:e.clientY};updateCameraPos();
+  });
+  cv.addEventListener('touchmove',e=>{
+    if(grabbingMobo3d){
+      const moboAssembly=part3dMeshes['mobo_assembly'];
+      const t=e.touches[0];
+      const rect=cv.getBoundingClientRect();
+      ndc.x=((t.clientX-rect.left)/rect.width)*2-1;
+      ndc.y=-((t.clientY-rect.top)/rect.height)*2+1;
+      raycaster.setFromCamera(ndc,camera);
+      const ray=raycaster.ray;
+      if(Math.abs(ray.direction.y)>1e-6){
+        const tParam=(1.5-ray.origin.y)/ray.direction.y;
+        if(tParam>0){
+          const hit=ray.origin.clone().add(ray.direction.clone().multiplyScalar(tParam));
+          moboAssembly.position.x=hit.x;
+          moboAssembly.position.z=hit.z;
+          moboAssembly.position.y=2.0;
+        }
+      }
+      return;
+    }
+    if(!orbitDragging)return;
+    const dx=e.touches[0].clientX-orbitPrev.x,dy=e.touches[0].clientY-orbitPrev.y;
+    cameraTheta-=dx*0.008;cameraPhi=Math.max(0.2,Math.min(1.3,cameraPhi-dy*0.008));
+    orbitPrev={x:e.touches[0].clientX,y:e.touches[0].clientY};updateCameraPos();
+  },{passive:true});
+  cv.addEventListener('wheel',e=>{
+    cameraRadius=Math.max(10,Math.min(45,cameraRadius+e.deltaY*0.04));
+    updateCameraPos();e.preventDefault();
+  },{passive:false});
+
+  // Drag ghost follow mouse
+  document.addEventListener('dragover',e=>{
+    if(!draggingPartId)return;
+    const g=ghost();
+    g.style.left=(e.clientX+14)+'px';
+    g.style.top=(e.clientY+10)+'px';
+  });
+
+  // Drop on canvas
+  cv.addEventListener('dragover',e=>e.preventDefault());
+  cv.addEventListener('drop',e=>{
+    e.preventDefault();
+    if(!draggingPartId)return;
+    tryInstallPart(draggingPartId);
+    draggingPartId=null;
+    ghost().style.display='none';
+  });
+
+  // Animate main scene
+  (function animate(){
+    requestAnimationFrame(animate);
+    fanAngle+=0.05;
+    if(part3dMeshes['gpu']&&part3dMeshes['gpu'].userData.fans){
+      part3dMeshes['gpu'].userData.fans.children.forEach(c=>{
+        if(c.userData && c.userData.isBlades) c.rotation.z=fanAngle;
+      });
+    }
+    if(part3dMeshes['cooler']&&part3dMeshes['cooler'].userData.fan){
+      part3dMeshes['cooler'].userData.fan.rotation.y=fanAngle;
+    }
+    if(monState==='win'&&monScreenMat&&Math.random()>0.997){
+      monScreenMat.emissiveIntensity=0.55+Math.random()*0.1;
+    }
+    renderer.render(scene,camera);
+  })();
+
+  window.addEventListener('resize',()=>{
+    const W2=wrap.clientWidth;
+    renderer.setSize(W2,H);
+    camera.aspect=W2/H;camera.updateProjectionMatrix();
+  });
+}
+
+function updateCameraPos(){
+  if(!camera)return;
+  const x=cameraRadius*Math.sin(cameraPhi)*Math.sin(cameraTheta);
+  const y=cameraRadius*Math.cos(cameraPhi)+3;
+  const z=cameraRadius*Math.sin(cameraPhi)*Math.cos(cameraTheta);
+  camera.position.set(x,y,z);
+  camera.lookAt(0,3,0);
+}
+
+// ─────────────────────────────────────────
+// SCENE: Desk + Empty Case + Monitor
+// ─────────────────────────────────────────
+function buildScene3d(){
+  // ── DESK ──
+  // Desk surface (top)
+  const deskTopGeo=new THREE.BoxGeometry(28,0.3,12);
+  const deskTopMat=new THREE.MeshPhongMaterial({color:0x3a2818,shininess:25,specular:0x333333});
+  const deskTop=new THREE.Mesh(deskTopGeo,deskTopMat);
+  deskTop.position.set(0,0,0);deskTop.receiveShadow=true;
+  scene.add(deskTop);
+  // Subtle wood grain lines
+  for(let i=0;i<14;i++){
+    const grainGeo=new THREE.BoxGeometry(28,0.01,0.04);
+    const grainMat=new THREE.MeshBasicMaterial({color:0x2a1810,transparent:true,opacity:0.5});
+    const grain=new THREE.Mesh(grainGeo,grainMat);
+    grain.position.set(0,0.16,-5.5+i*0.85);
+    scene.add(grain);
+  }
+  // Desk legs
+  for(let lx=-1;lx<=1;lx+=2){
+    for(let lz=-1;lz<=1;lz+=2){
+      const leg=new THREE.Mesh(new THREE.BoxGeometry(0.4,8,0.4),new THREE.MeshPhongMaterial({color:0x1a1208}));
+      leg.position.set(lx*13,-4,lz*5.5);scene.add(leg);
+    }
+  }
+
+  // ── DEEP DARK FLOOR (under desk) ──
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshPhongMaterial({color:0x0a0a14}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-8.2;floor.receiveShadow=true;scene.add(floor);
+
+  // ── GABINETE (already on desk, EMPTY) ──
+  const caseGroup=new THREE.Group();
+  // Case sits ON desk — desk top is at y=0.15, case bottom should be at 0.15
+  caseGroup.position.set(-7,0.15,0);
+  scene.add(caseGroup);
+  part3dMeshes['case_group']=caseGroup;
+
+  // Case dimensions: width 4.5, height 9, depth 5
+  // Internal cavity (open — viewer sees in from the side)
+  // Bottom panel
+  const bottomPanel=new THREE.Mesh(new THREE.BoxGeometry(4.5,0.15,5),new THREE.MeshPhongMaterial({color:0x0d0d12,shininess:40}));
+  bottomPanel.position.set(0,0.075,0);bottomPanel.receiveShadow=true;
+  caseGroup.add(bottomPanel);
+  // Top panel
+  const topPanel=new THREE.Mesh(new THREE.BoxGeometry(4.5,0.15,5),new THREE.MeshPhongMaterial({color:0x1a1a22,shininess:60}));
+  topPanel.position.set(0,9,0);caseGroup.add(topPanel);
+  // Back panel (where motherboard mounts)
+  const backPanel=new THREE.Mesh(new THREE.BoxGeometry(4.5,9,0.15),new THREE.MeshPhongMaterial({color:0x111118,shininess:30}));
+  backPanel.position.set(0,4.55,-2.5);backPanel.receiveShadow=true;
+  caseGroup.add(backPanel);
+  // Right side panel (closed metal)
+  const rightPanel=new THREE.Mesh(new THREE.BoxGeometry(0.15,9,5),new THREE.MeshPhongMaterial({color:0x0d0d12,shininess:30}));
+  rightPanel.position.set(-2.25,4.55,0);caseGroup.add(rightPanel);
+  // Left side panel — TEMPERED GLASS (transparent so we see inside)
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(0.06,8.6,4.6),new THREE.MeshPhongMaterial({color:0x88aaff,transparent:true,opacity:0.12,shininess:200,specular:0xffffff,side:THREE.DoubleSide}));
+  glass.position.set(2.25,4.55,0);caseGroup.add(glass);
+  // Glass corner brackets
+  for(let cx of[-2.0,2.0]){
+    for(let cy of[0.4,8.7]){
+      const br=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.2,0.2),new THREE.MeshPhongMaterial({color:0x222222}));
+      br.position.set(cx,cy,2.25);caseGroup.add(br);
+    }
+  }
+  // Front panel
+  const frontPanel=new THREE.Mesh(new THREE.BoxGeometry(4.5,9,0.15),new THREE.MeshPhongMaterial({color:0x080810,shininess:80}));
+  frontPanel.position.set(0,4.55,2.5);caseGroup.add(frontPanel);
+  // Front mesh ventilation
+  for(let v=0;v<5;v++){
+    const vent=new THREE.Mesh(new THREE.BoxGeometry(3.2,0.5,0.04),new THREE.MeshPhongMaterial({color:0x1a1a22}));
+    vent.position.set(0,1+v*1.6,2.58);caseGroup.add(vent);
+  }
+  // Front RGB strip (off initially)
+  const rgbFrontMat=new THREE.MeshPhongMaterial({color:0x001133,emissive:0x000000});
+  const rgbFront=new THREE.Mesh(new THREE.BoxGeometry(0.1,7.5,0.08),rgbFrontMat);
+  rgbFront.position.set(-2.18,4.55,2.55);caseGroup.add(rgbFront);
+  part3dMeshes['case_rgb']=rgbFrontMat;
+  // Power button on top — bigger and clickable
+  const btnGeo=new THREE.CylinderGeometry(0.28,0.28,0.08,24);
+  const btnMat=new THREE.MeshPhongMaterial({color:0x444452,shininess:80,specular:0xaaaaaa});
+  const btn=new THREE.Mesh(btnGeo,btnMat);
+  btn.position.set(1.4,9.12,1.8);caseGroup.add(btn);
+  // Inner ring (the "icon" area on the button)
+  const btnInner=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.04,24),new THREE.MeshPhongMaterial({color:0x222230,shininess:40}));
+  btnInner.position.set(1.4,9.16,1.8);caseGroup.add(btnInner);
+  // Power symbol (a thin ring + a small bar) drawn with mini cylinders
+  const btnRing=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.014,8,18,Math.PI*1.6),new THREE.MeshPhongMaterial({color:0x888899,emissive:0x000000}));
+  btnRing.rotation.x=Math.PI/2;btnRing.rotation.z=Math.PI*0.2;
+  btnRing.position.set(1.4,9.19,1.8);caseGroup.add(btnRing);
+  const btnBar=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.13,8),new THREE.MeshPhongMaterial({color:0x888899}));
+  btnBar.position.set(1.4,9.19,1.8);caseGroup.add(btnBar);
+  part3dMeshes['power_btn']=btn;
+  part3dMeshes['power_ring']=btnRing.material;
+  part3dMeshes['power_bar']=btnBar.material;
+  // Power LED
+  const ledMat=new THREE.MeshPhongMaterial({color:0x002200,emissive:0x000000});
+  const led=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,12),ledMat);
+  led.position.set(0.6,9.16,1.8);caseGroup.add(led);
+  part3dMeshes['case_led']=ledMat;
+  // PSU shroud divider (the basement shelf, solid)
+  const shroud=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.1,4.7),new THREE.MeshPhongMaterial({color:0x0a0a10,shininess:30}));
+  shroud.position.set(0,2.1,0);caseGroup.add(shroud);
+  // Cable management cutouts (just visual squares on the back panel — slightly darker)
+  const cutoutMat=new THREE.MeshBasicMaterial({color:0x05050a});
+  const cutout1=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.6,0.05),cutoutMat);
+  cutout1.position.set(-1.5,5.5,-2.42);caseGroup.add(cutout1);
+  const cutout2=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.6,0.05),cutoutMat);
+  cutout2.position.set(-1.5,3.5,-2.42);caseGroup.add(cutout2);
+
+  // Interior group — installed parts go here
+  const interior=new THREE.Group();
+  caseGroup.add(interior);
+  part3dMeshes['interior']=interior;
+
+  // ── BANCADA DE MONTAGEM (antistatic mat next to case) ──
+  // Sits on desk, between case and monitor — this is where motherboard is built up
+  const benchGroup=new THREE.Group();
+  benchGroup.position.set(-1,0.15,2.5);
+  scene.add(benchGroup);
+  part3dMeshes['bench_group']=benchGroup;
+  // Antistatic blue mat
+  const matGeo=new THREE.BoxGeometry(6.0,0.05,6.0);
+  const matMat=new THREE.MeshPhongMaterial({color:0x1a3a5a,shininess:8});
+  const benchMat=new THREE.Mesh(matGeo,matMat);
+  benchMat.position.y=0.025;benchMat.receiveShadow=true;
+  benchGroup.add(benchMat);
+  // Mat border (lighter)
+  const matBorderGeo=new THREE.BoxGeometry(6.1,0.03,6.1);
+  const matBorderMat=new THREE.MeshPhongMaterial({color:0x2a4a6a});
+  const matBorder=new THREE.Mesh(matBorderGeo,matBorderMat);
+  matBorder.position.y=0.015;
+  benchGroup.add(matBorder);
+  // ESD ground wire (decorative, going off the mat)
+  const wirePts=[
+    new THREE.Vector3(-2.5,0.06,1.5),
+    new THREE.Vector3(-3.5,0.05,2.0),
+    new THREE.Vector3(-4.5,0.05,2.5),
+  ];
+  const wireCurve=new THREE.CatmullRomCurve3(wirePts);
+  const wireGeo=new THREE.TubeGeometry(wireCurve,12,0.04,6,false);
+  benchGroup.add(new THREE.Mesh(wireGeo,new THREE.MeshPhongMaterial({color:0x118822})));
+  // "BANCADA" label box (subtle hint)
+  const benchLblGeo=new THREE.BoxGeometry(1.2,0.02,0.3);
+  const benchLblMat=new THREE.MeshBasicMaterial({color:0x3a6aaa,transparent:true,opacity:0.5});
+  const benchLbl=new THREE.Mesh(benchLblGeo,benchLblMat);
+  benchLbl.position.set(0,0.06,-1.8);
+  benchGroup.add(benchLbl);
+  // Mobo assembly group — parts go onto the mobo while it's on the bench
+  const moboAssembly=new THREE.Group();
+  benchGroup.add(moboAssembly);
+  part3dMeshes['mobo_assembly']=moboAssembly;
+
+  // ── MONITOR (ON desk, properly placed) ──
+  const monGroup=new THREE.Group();
+  // Monitor sits on the desk surface — desk top is at y=0.15, base at y=0.15
+  monGroup.position.set(5.5,0.15,-1);
+  // Slight tilt — like real monitors face the user
+  monGroup.rotation.y=-0.3;
+  scene.add(monGroup);
+
+  // Monitor base/foot (sits flat on desk)
+  const monBase=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,0.18,32),new THREE.MeshPhongMaterial({color:0x151515,shininess:80}));
+  monBase.position.y=0.09;monBase.castShadow=true;
+  monGroup.add(monBase);
+  // Stand neck (rises from the base)
+  const neck=new THREE.Mesh(new THREE.BoxGeometry(0.5,2.5,0.5),new THREE.MeshPhongMaterial({color:0x1a1a1a,shininess:60}));
+  neck.position.y=1.4;monGroup.add(neck);
+  // Stand arm (connects neck to bezel)
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.5,1.2),new THREE.MeshPhongMaterial({color:0x222222,shininess:60}));
+  arm.position.set(0,2.7,0.4);monGroup.add(arm);
+  // Bezel (the screen frame)
+  const bezelGeo=new THREE.BoxGeometry(7.2,4.5,0.25);
+  const bezelMat=new THREE.MeshPhongMaterial({color:0x111111,shininess:30});
+  const bezel=new THREE.Mesh(bezelGeo,bezelMat);bezel.position.set(0,5,0);bezel.castShadow=true;
+  monGroup.add(bezel);
+  // Screen face (emissive when on)
+  const screenGeo=new THREE.BoxGeometry(6.8,4.1,0.05);
+  const screenMat=new THREE.MeshPhongMaterial({color:0x050508,emissive:0x000000,emissiveIntensity:0,shininess:200,specular:0x6688aa});
+  const screenMesh=new THREE.Mesh(screenGeo,screenMat);
+  screenMesh.position.set(0,5,0.16);
+  monGroup.add(screenMesh);
+  monScreenMat=screenMat;
+  part3dMeshes['monitor_screen']=screenMesh;
+  // Brand label
+  const brand=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.06,0.04),new THREE.MeshPhongMaterial({color:0x444444}));
+  brand.position.set(0,2.78,0.13);monGroup.add(brand);
+  // Power LED (lower right of bezel)
+  const mledMat=new THREE.MeshPhongMaterial({color:0x003300,emissive:0x000000});
+  const mled=new THREE.Mesh(new THREE.SphereGeometry(0.07,8,8),mledMat);
+  mled.position.set(3.2,2.85,0.14);monGroup.add(mled);
+  part3dMeshes['mon_led3d']=mledMat;
+  // Build screen text content as canvas texture
+  buildMonitorContent();
+
+  // (Keyboard and mouse omitted — the assembly bench occupies the front desk area)
+
+  // ── HDMI cable from monitor to case ──
+  const cablePts=[
+    new THREE.Vector3(5.5,1.0,0.2),  // back of monitor
+    new THREE.Vector3(3.0,0.8,-1.3),
+    new THREE.Vector3(0,0.6,-1.5),
+    new THREE.Vector3(-5.0,0.4,-1.0),
+    new THREE.Vector3(-7,0.4,-1.0)   // back of case
+  ];
+  const cableCurve=new THREE.CatmullRomCurve3(cablePts);
+  const cableGeo=new THREE.TubeGeometry(cableCurve,30,0.07,8,false);
+  scene.add(new THREE.Mesh(cableGeo,new THREE.MeshPhongMaterial({color:0x1a1a1a,shininess:30})));
+
+  // ── LAMP-LIKE ATMOSPHERE (small point light over case) ──
+  const ptLight=new THREE.PointLight(0x99bbff,0.6,15);
+  ptLight.position.set(-7,12,2);
+  scene.add(ptLight);
+}
+
+// Build a canvas texture for the monitor content
+let monContentCanvas, monContentCtx, monContentTex, monContentMesh;
+function buildMonitorContent(){
+  monContentCanvas=document.createElement('canvas');
+  monContentCanvas.width=512;monContentCanvas.height=300;
+  monContentCtx=monContentCanvas.getContext('2d');
+  drawMonitorOff();
+  monContentTex=new THREE.CanvasTexture(monContentCanvas);
+  const mat=new THREE.MeshBasicMaterial({map:monContentTex,transparent:true});
+  const geo=new THREE.PlaneGeometry(6.6,3.95);
+  monContentMesh=new THREE.Mesh(geo,mat);
+  // Place on screen face — find monitor group and add
+  const mg=part3dMeshes['monitor_screen'].parent;
+  monContentMesh.position.set(0,5,0.2);
+  mg.add(monContentMesh);
+}
+function drawMonitorOff(){
+  const ctx=monContentCtx;
+  ctx.fillStyle='#050508';ctx.fillRect(0,0,512,300);
+  ctx.fillStyle='#1a1a25';ctx.font='14px monospace';ctx.textAlign='center';
+  ctx.fillText('SEM SINAL',256,150);
+  ctx.fillStyle='#0a0a18';
+  ctx.fillRect(220,165,72,1);
+}
+function drawMonitorBoot(){
+  const ctx=monContentCtx;
+  ctx.fillStyle='#0a1424';ctx.fillRect(0,0,512,300);
+  ctx.fillStyle='#e8192c';ctx.font='bold 22px monospace';ctx.textAlign='center';
+  ctx.fillText('ASUS ROG BIOS',256,40);
+  ctx.fillStyle='#3366aa';ctx.fillRect(80,55,352,2);
+  ctx.font='14px monospace';ctx.textAlign='left';
+  const lines=[
+    {l:'CPU: Intel i7-14700K',c:'#88dd88'},
+    {l:'RAM: 32GB DDR5 6000MHz',c:'#88dd88'},
+    {l:'SSD: Samsung 990 Pro 1TB',c:'#88dd88'},
+    {l:'GPU: NVIDIA RTX 4070 Ti',c:'#88dd88'},
+    {l:'Boot device: SSD M.2',c:'#aaaaaa'},
+    {l:'',c:'#fff'},
+    {l:'A carregar Windows...',c:'#cccccc'}
+  ];
+  lines.forEach((ln,i)=>{
+    ctx.fillStyle=ln.c;ctx.fillText(ln.l,80,90+i*22);
+  });
+  if(monContentTex)monContentTex.needsUpdate=true;
+}
+function drawMonitorWin(){
+  const ctx=monContentCtx;
+  // Gradient sky
+  const grad=ctx.createLinearGradient(0,0,0,260);
+  grad.addColorStop(0,'#1a3a6a');grad.addColorStop(1,'#0078d4');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,512,260);
+  // Taskbar
+  ctx.fillStyle='#0a0a14';ctx.fillRect(0,260,512,40);
+  // Start button
+  ctx.fillStyle='#e8192c';ctx.fillRect(20,272,28,16);
+  ctx.fillStyle='#fff';ctx.font='bold 14px monospace';ctx.fillText('⊞',26,285);
+  // Clock
+  ctx.fillStyle='#cccccc';ctx.font='11px monospace';ctx.textAlign='right';
+  ctx.fillText('12:00',490,278);ctx.fillText('28/04/26',490,292);
+  // Desktop icons
+  ctx.fillStyle='rgba(232,25,44,0.9)';ctx.fillRect(30,30,32,32);
+  ctx.fillStyle='#fff';ctx.font='10px monospace';ctx.textAlign='center';
+  ctx.fillText('PC',46,80);
+  ctx.fillStyle='rgba(255,149,0,0.9)';ctx.fillRect(30,90,32,32);
+  ctx.fillText('Files',46,140);
+  // Welcome message
+  ctx.fillStyle='#fff';ctx.font='bold 32px sans-serif';ctx.textAlign='center';
+  ctx.fillText('Windows 11',256,130);
+  ctx.font='16px sans-serif';ctx.fillStyle='#aaccff';
+  ctx.fillText('Bem-vindo!',256,160);
+  ctx.fillStyle='#88dd88';ctx.font='13px sans-serif';
+  ctx.fillText('✓ PC montado com sucesso',256,190);
+  if(monContentTex)monContentTex.needsUpdate=true;
+}
+function drawMonitorBSOD(fault){
+  const ctx=monContentCtx;
+  ctx.fillStyle='#0050ef';ctx.fillRect(0,0,512,300);
+  ctx.fillStyle='#fff';ctx.font='bold 70px sans-serif';ctx.textAlign='center';
+  ctx.fillText(':(',256,80);
+  ctx.font='14px sans-serif';
+  ctx.fillText('O teu PC encontrou um problema',256,115);
+  ctx.fillText('e precisa de reiniciar.',256,135);
+  // Fault-specific message
+  if(fault && fault.msg){
+    ctx.font='11px monospace';ctx.fillStyle='#ffdd99';
+    // Wrap long messages
+    const words=fault.msg.split(' ');
+    let line='';const lines=[];
+    for(const w of words){
+      if((line+w).length>52){lines.push(line.trim());line=w+' ';}
+      else{line+=w+' ';}
+    }
+    if(line.trim())lines.push(line.trim());
+    lines.slice(0,3).forEach((l,i)=>ctx.fillText(l,256,170+i*16));
+  }
+  // Stop code
+  ctx.font='11px monospace';ctx.fillStyle='#bbccdd';
+  const codes=['IRQL_NOT_LESS_OR_EQUAL','MEMORY_MANAGEMENT','SYSTEM_SERVICE_EXCEPTION'];
+  ctx.fillText('Stop code: '+codes[Math.floor(Math.random()*codes.length)],256,230);
+  ctx.fillText('Reinicia e verifica a sequência de montagem.',256,250);
+  if(monContentTex)monContentTex.needsUpdate=true;
+}
+
+// ─────────────────────────────────────────
+// INSTALL LOGIC — let users install in ANY order.
+// Wrong sequencing is recorded but NOT blocked, so they can experiment
+// and learn from mistakes. The errors surface when they hit Power.
+// ─────────────────────────────────────────
+let powerEnabled=false;
+let installOrder=[]; // chronological order of installations
+
+function tryInstallPart(id){
+  const p=parts3d.find(x=>x.id===id);
+  if(!p||simInst3d.includes(id))return;
+
+  // Record the order it was installed in
+  installOrder.push(id);
+  simInst3d.push(id);
+
+  if(p.id==='assembled'){
+    transferMoboToCase();
+  } else {
+    addPart(p);
+  }
+  buildShelf3d();
+
+  const pct=Math.round(simInst3d.length/parts3d.length*100);
+  document.getElementById('sim3d-pf').style.width=pct+'%';
+  document.getElementById('sim3d-pt').textContent=`${simInst3d.length} / ${parts3d.length} instalados`;
+
+  if(p.id==='assembled'){
+    addLog3d(`[+] Motherboard fixada no gabinete.`,'ok');
+  } else {
+    addLog3d(`[+] ${p.n} instalado.`,'ok');
+  }
+
+  // Power button always usable — mistakes show up at boot
+  powerEnabled=true;
+  if(part3dMeshes['power_ring'] && simInst3d.length===parts3d.length){
+    part3dMeshes['power_ring'].emissive.setHex(0x224488);
+    part3dMeshes['power_bar'].emissive.setHex(0x224488);
+  }
+  if(simInst3d.length===parts3d.length){
+    addLog3d('[i] Montagem completa. Carrega no botão Power do gabinete.','info');
+  }
+}
+
+// Remove an already-installed part — restore it to the bench panel so it can be re-placed.
+function removePart(id){
+  if(!simInst3d.includes(id))return;
+  const p=parts3d.find(x=>x.id===id);
+  if(!p)return;
+
+  // Reverse: take the mesh out of its parent and dispose
+  if(p.id==='assembled'){
+    // Move the mobo assembly back to the bench
+    const moboAssembly=part3dMeshes['mobo_assembly'];
+    const benchGroup=part3dMeshes['bench_group'];
+    if(moboAssembly && benchGroup){
+      benchGroup.attach(moboAssembly);
+      moboAssembly.position.set(0,0.1,0);
+      moboAssembly.rotation.set(0,0,0);
+    }
+  } else {
+    const mesh=part3dMeshes[p.id];
+    if(mesh && mesh.parent){
+      mesh.parent.remove(mesh);
+    }
+    delete part3dMeshes[p.id];
+  }
+
+  // Remove from state
+  simInst3d=simInst3d.filter(x=>x!==id);
+  installOrder=installOrder.filter(x=>x!==id);
+
+  buildShelf3d();
+  const pct=Math.round(simInst3d.length/parts3d.length*100);
+  document.getElementById('sim3d-pf').style.width=pct+'%';
+  document.getElementById('sim3d-pt').textContent=`${simInst3d.length} / ${parts3d.length} instalados`;
+  addLog3d(`[-] ${p.n} removido.`,'warn');
+
+  // If we removed something, also dim the power glow if no longer complete
+  if(simInst3d.length<parts3d.length && part3dMeshes['power_ring']){
+    part3dMeshes['power_ring'].emissive.setHex(0x000000);
+    part3dMeshes['power_bar'].emissive.setHex(0x000000);
+  }
+}
+
+// Validate the install order against the expected sequence.
+// Returns null if perfect, else returns a specific error description.
+function validateInstallOrder(){
+  for(let i=0;i<installOrder.length;i++){
+    const id=installOrder[i];
+    const p=parts3d.find(x=>x.id===id);
+    if(p.o !== i+1){
+      const expected=parts3d.find(x=>x.o===i+1);
+      return {
+        index:i,
+        installed:p,
+        expected:expected,
+        msg:`Passo ${i+1}: ${p.n} foi colocado quando se esperava ${expected.n}`
+      };
+    }
+  }
+  // Also fail if not all parts installed
+  if(installOrder.length<parts3d.length){
+    const missing=parts3d.filter(x=>!simInst3d.includes(x.id));
+    return {
+      index:installOrder.length,
+      installed:null,
+      expected:missing[0],
+      msg:`Faltam ${missing.length} peças: ${missing.map(m=>m.n).join(', ')}`
+    };
+  }
+  return null;
+}
+
+// Place a part either on the bench mobo, or directly in the case
+function addPart(p){
+  const mesh=buildPartMesh(p.id);
+  let target;
+
+  if(p.phase==='bench'){
+    // Goes onto the bench (motherboard assembly area)
+    const moboAssembly=part3dMeshes['mobo_assembly'];
+    target=moboAssembly;
+    if(p.id==='mobo'){
+      // The motherboard sits flat on the antistatic mat
+      mesh.position.set(0,0.1,0);
+    } else if(p.id==='cpu'){
+      // CPU on the socket of the mobo (mobo socket is at -0.2, ~0, -0.8 in mobo-local coords)
+      mesh.position.set(-0.2,0.25,-0.8);
+    } else if(p.id==='cooler'){
+      // Cooler sits ON the CPU
+      mesh.position.set(-0.2,0.5,-0.8);
+    } else if(p.id==='ram'){
+      // RAM goes vertical in the slots — mobo slots are at x=1.5..2.5, z=0.3
+      mesh.rotation.y=0;
+      mesh.position.set(1.5,0.65,0.3);
+    } else if(p.id==='ssd'){
+      // M.2 slot, near top of mobo
+      mesh.position.set(-1.3,0.2,0.9);
+    }
+  } else if(p.phase==='case'){
+    // Goes directly into the case
+    target=part3dMeshes['interior'];
+    if(p.id==='psu'){
+      // Bottom basement of case (below the shroud at y=2.1)
+      mesh.position.set(0,1.0,-1);
+    } else if(p.id==='gpu'){
+      // GPU lies horizontally, plugged into the vertical mobo's PCIe slot.
+      // After rotation y=PI/2, the GPU bracket points toward the back of the case (z=-2)
+      // and the card extends forward (toward the glass panel / +z).
+      mesh.rotation.y=Math.PI/2;
+      mesh.position.set(-1.0, 4.0, 0);
+    }
+  }
+
+  target.add(mesh);
+  part3dMeshes[p.id]=mesh;
+
+  // Drop-in animation
+  const targetY=mesh.position.y;
+  mesh.position.y=targetY+5;
+  let t=0;
+  const drop=setInterval(()=>{
+    t+=0.07;
+    mesh.position.y=targetY+5*Math.exp(-t*2.5)*Math.cos(t*5);
+    if(t>2.5){mesh.position.y=targetY;clearInterval(drop);}
+  },16);
+}
+
+// Animate the mobo + its components flying from bench into the case.
+// In a real ATX case the motherboard is mounted vertically on the back/right wall
+// (as seen through the glass side panel), with components facing OUT toward the viewer.
+function transferMoboToCase(){
+  const moboAssembly=part3dMeshes['mobo_assembly'];
+  const caseGroup=part3dMeshes['case_group'];
+  if(!moboAssembly||!caseGroup)return;
+
+  // Detach from bench, add to scene for the flight
+  scene.attach(moboAssembly);
+
+  // End position in WORLD coordinates: case is at (-7, 0.15, 0)
+  // We mount the mobo against the right interior wall (x=-2.0 in case-local) → world x = -9
+  // Centered vertically (case interior y 0.15..9.15 → mobo center at y = 5.15)
+  // Centered in depth (z = 0)
+  // After rotation z=-PI/2, the mobo PCB stands vertically with components facing +X (toward glass)
+  const endWorld=new THREE.Vector3(-9, 5.15, 0);
+  const endRotZ=-Math.PI/2;
+
+  let t=0;
+  const dur=80;
+  const startPos=moboAssembly.position.clone();
+  const startRotZ=moboAssembly.rotation.z;
+  const animate=()=>{
+    t++;
+    const k=Math.min(t/dur,1);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const arcY=Math.sin(e*Math.PI)*3.5;
+    moboAssembly.position.x=startPos.x+(endWorld.x-startPos.x)*e;
+    moboAssembly.position.y=startPos.y+(endWorld.y-startPos.y)*e+arcY;
+    moboAssembly.position.z=startPos.z+(endWorld.z-startPos.z)*e;
+    moboAssembly.rotation.z=startRotZ+(endRotZ-startRotZ)*e;
+    if(t<dur){
+      requestAnimationFrame(animate);
+    } else {
+      // Reparent into case interior — coordinates now relative to caseGroup
+      caseGroup.attach(moboAssembly);
+      moboAssembly.position.set(-2.0, 5.0, 0);
+      moboAssembly.rotation.set(0, 0, -Math.PI/2);
+    }
+  };
+  requestAnimationFrame(animate);
+}
+
+function addLog3d(msg,t=''){
+  const l=document.getElementById('sim-log3d'),p=document.createElement('p');
+  p.textContent=msg;if(t)p.classList.add(t);l.appendChild(p);l.scrollTop=l.scrollHeight;
+}
+
+// ─────────────────────────────────────────
+// POWER ON — triggered by clicking the case power button
+// ─────────────────────────────────────────
+function powerOn3d(){
+  if(!powerEnabled)return;
+  powerEnabled=false; // prevent double-click
+
+  // Press animation on the button
+  if(part3dMeshes['power_btn']){
+    const btn=part3dMeshes['power_btn'];
+    const oy=btn.position.y;
+    btn.position.y=oy-0.04;
+    setTimeout(()=>{btn.position.y=oy;},150);
+  }
+  // Power ring lights up
+  if(part3dMeshes['power_ring']){
+    part3dMeshes['power_ring'].color.setHex(0x55ccff);
+    part3dMeshes['power_ring'].emissive.setHex(0x4488dd);
+    part3dMeshes['power_bar'].color.setHex(0x55ccff);
+    part3dMeshes['power_bar'].emissive.setHex(0x4488dd);
+  }
+
+  // Case LEDs + RGB on
+  if(part3dMeshes['case_led']){part3dMeshes['case_led'].color.setHex(0x00ff44);part3dMeshes['case_led'].emissive.setHex(0x008833);}
+  if(part3dMeshes['case_rgb']){part3dMeshes['case_rgb'].color.setHex(0x002255);part3dMeshes['case_rgb'].emissive.setHex(0x0044aa);}
+  // Monitor wakes (amber LED first)
+  if(part3dMeshes['mon_led3d']){part3dMeshes['mon_led3d'].color.setHex(0xff9900);part3dMeshes['mon_led3d'].emissive.setHex(0x553300);}
+  if(monScreenMat){monScreenMat.emissive.setHex(0x000844);monScreenMat.emissiveIntensity=0.4;}
+  drawMonitorBoot();
+  monState='boot';
+
+  // Hide the side instruction
+  const inst=document.getElementById('power-instruction');
+  if(inst)inst.style.display='none';
+
+  const fault=validateInstallOrder();
+  if(fault){
+    // Build POST messages reflecting the specific fault
+    const faultMsgs=[
+      {t:400,m:'[POST] A inicializar...',c:'ok'},
+      {t:900,m:`[POST] ${fault.msg}`,c:'warn'},
+      {t:1400,m:'[BSOD] Sequência de montagem inválida',c:'warn'},
+    ];
+    faultMsgs.forEach(({t,m,c})=>setTimeout(()=>addLog3d(m,c),t));
+    setTimeout(()=>{
+      monState='bsod';
+      drawMonitorBSOD(fault);
+      if(monScreenMat){monScreenMat.emissive.setHex(0x0033cc);monScreenMat.emissiveIntensity=0.8;}
+      if(part3dMeshes['mon_led3d']){part3dMeshes['mon_led3d'].color.setHex(0x0044ff);part3dMeshes['mon_led3d'].emissive.setHex(0x002255);}
+      addLog3d('[!] Carrega em Reiniciar e tenta de novo na ordem certa.','warn');
+    },1800);
+  } else {
+    [
+      {t:400,m:'[POST] CPU i7-14700K... OK'},{t:900,m:'[POST] RAM 32GB DDR5... OK'},
+      {t:1400,m:'[POST] SSD 990 Pro 1TB... OK'},{t:1900,m:'[POST] GPU RTX 4070 Ti... OK'},
+      {t:2600,m:'[BOOT] A carregar Windows 11...'},{t:3400,m:'[SYS] PC ligado com sucesso!'},
+    ].forEach(({t,m})=>setTimeout(()=>addLog3d(m,'ok'),t));
+    setTimeout(()=>{
+      monState='win';
+      drawMonitorWin();
+      if(monScreenMat){monScreenMat.emissive.setHex(0x002266);monScreenMat.emissiveIntensity=0.6;}
+      if(part3dMeshes['mon_led3d']){part3dMeshes['mon_led3d'].color.setHex(0x00ff66);part3dMeshes['mon_led3d'].emissive.setHex(0x004422);}
+      if(part3dMeshes['case_led']){part3dMeshes['case_led'].color.setHex(0x00ff88);part3dMeshes['case_led'].emissive.setHex(0x008844);}
+      if(part3dMeshes['gpu']&&part3dMeshes['gpu'].userData.rgb){
+        part3dMeshes['gpu'].userData.rgb.color.setHex(0x00ccff);
+        part3dMeshes['gpu'].userData.rgb.emissive.setHex(0x0066aa);
+      }
+    },3500);
+  }
+}
+
+function resetSim3d(){
+  simInst3d=[];simNext3d=1;wrongInstalls=0;installOrder=[];
+  powerEnabled=false;
+
+  // Clear interior of case
+  const interior=part3dMeshes['interior'];
+  if(interior){while(interior.children.length>0)interior.remove(interior.children[0]);}
+
+  // Clear bench mobo assembly — but the assembly group might have been moved into case
+  // So recreate it cleanly attached to bench
+  const benchGroup=part3dMeshes['bench_group'];
+  let moboAssembly=part3dMeshes['mobo_assembly'];
+  if(moboAssembly && moboAssembly.parent){
+    moboAssembly.parent.remove(moboAssembly);
+  }
+  moboAssembly=new THREE.Group();
+  benchGroup.add(moboAssembly);
+  part3dMeshes['mobo_assembly']=moboAssembly;
+
+  ['mobo','cpu','cooler','ram','psu','ssd','gpu'].forEach(k=>{delete part3dMeshes[k];});
+
+  // LEDs/RGB off
+  if(part3dMeshes['case_led']){part3dMeshes['case_led'].color.setHex(0x002200);part3dMeshes['case_led'].emissive.setHex(0x000000);}
+  if(part3dMeshes['case_rgb']){part3dMeshes['case_rgb'].color.setHex(0x001133);part3dMeshes['case_rgb'].emissive.setHex(0x000000);}
+  if(part3dMeshes['mon_led3d']){part3dMeshes['mon_led3d'].color.setHex(0x003300);part3dMeshes['mon_led3d'].emissive.setHex(0x000000);}
+  if(part3dMeshes['power_ring']){part3dMeshes['power_ring'].color.setHex(0x888899);part3dMeshes['power_ring'].emissive.setHex(0x000000);}
+  if(part3dMeshes['power_bar']){part3dMeshes['power_bar'].color.setHex(0x888899);part3dMeshes['power_bar'].emissive.setHex(0x000000);}
+  if(monScreenMat){monScreenMat.emissive.setHex(0x000000);monScreenMat.emissiveIntensity=0;}
+  drawMonitorOff();
+  monState='off';
+
+  shuffleShelf();
+  buildShelf3d();
+  document.getElementById('sim-log3d').innerHTML='<p class="info">[INFO] Simulador reiniciado. Podes colocar peças em qualquer ordem — clica numa instalada para a remover.</p>';
+  document.getElementById('sim3d-pf').style.width='0%';
+  document.getElementById('sim3d-pt').textContent='0 / 8 instalados';
+  const inst=document.getElementById('power-instruction');
+  if(inst)inst.style.display='block';
+}
+
+// ── QUIZ ──
+const qdata=[
+  {q:'Qual é a peça do computador responsável por processar as instruções e fazer os cálculos?',sc:'',opts:['RAM (memória)','CPU (processador)','SSD (armazenamento)','GPU (placa gráfica)'],c:1,exp:'O CPU (Central Processing Unit) é o "cérebro" do computador — processa todas as instruções dos programas.'},
+  {q:'Para que serve a RAM num computador?',sc:'',opts:['Guardar ficheiros permanentemente','Mostrar imagens no monitor','Armazenar dados temporários enquanto o PC está ligado','Controlar a velocidade do ventilador'],c:2,exp:'A RAM (Random Access Memory) guarda temporariamente os dados dos programas que estão a correr. Quando desligas o PC, essa informação perde-se.'},
+  {q:'O PC não liga. Qual é a primeira coisa a verificar?',sc:'Nada acontece ao pressionar o botão de Power.',opts:['Reinstalar o Windows','Verificar se o cabo de alimentação está ligado','Formatar o disco rígido','Comprar uma RAM nova'],c:1,exp:'Quando o PC não liga de todo, o primeiro passo é sempre verificar a alimentação — o cabo da tomada e o switch da PSU.'},
+  {q:'O que é um SSD?',sc:'',opts:['Um tipo de processador mais rápido','Um disco de armazenamento sem partes móveis, mais rápido que um HDD','Um cabo para ligar o monitor','Um programa de sistema operativo'],c:1,exp:'SSD (Solid State Drive) é um disco de armazenamento que usa memória flash, sem partes mecânicas — muito mais rápido e silencioso que um HDD tradicional.'},
+  {q:'Qual destes é um sistema operativo?',sc:'',opts:['Google Chrome','Microsoft Word','Windows 11','Intel Core i7'],c:2,exp:'Windows 11 é um sistema operativo — o software base que gere todo o hardware e permite correr aplicações. Chrome e Word são programas, e o i7 é um processador.'},
+  {q:'O que significa "instalar um driver"?',sc:'',opts:['Formatar o disco rígido','Instalar o software que permite ao SO comunicar com um componente de hardware','Ligar o PC à internet','Aumentar a memória RAM'],c:1,exp:'Um driver é um programa que faz a ponte entre o sistema operativo e um componente de hardware (GPU, impressora, etc.). Sem o driver correto, o hardware não funciona bem.'},
+  {q:'Qual é a função da PSU (fonte de alimentação)?',sc:'',opts:['Processar gráficos 3D','Armazenar o sistema operativo','Converter a corrente da tomada em energia utilizável pelos componentes do PC','Gerir a memória RAM'],c:2,exp:'A PSU (Power Supply Unit) converte a corrente alternada da tomada em corrente contínua nas voltagens certas para alimentar todos os componentes do computador.'},
+  {q:'O que é a motherboard (placa-mãe)?',sc:'',opts:['O disco onde se guarda o Windows','O componente que liga e coordena todos os outros componentes do PC','A memória gráfica da GPU','O cooler do processador'],c:1,exp:'A motherboard é a placa principal do computador — liga todos os componentes (CPU, RAM, GPU, SSD) e permite que comuniquem entre si.'},
+  {q:'Para que serve a pasta térmica no CPU?',sc:'',opts:['Para lubrificar as ventoinhas','Para melhorar a condução de calor entre o CPU e o cooler','Para proteger o CPU de curtos-circuitos','Para aumentar a velocidade do processador'],c:1,exp:'A pasta térmica preenche as imperfeições microscópicas entre o CPU e o cooler, melhorando a transferência de calor e mantendo o processador a temperaturas seguras.'},
+  {q:'O que é a BIOS/UEFI?',sc:'',opts:['Um tipo de vírus informático','Um programa de edição de vídeo','O firmware que arranca o PC e inicializa o hardware antes do sistema operativo carregar','Um sistema operativo alternativo ao Windows'],c:2,exp:'A BIOS/UEFI é o firmware guardado na motherboard que é o primeiro programa a correr quando ligas o PC — verifica o hardware e inicia o carregamento do sistema operativo.'},
+];
+let qs={cur:0,score:0,ans:false};
+function renderQ(){
+  const c=document.getElementById('quiz-c');
+  if(qs.cur>=qdata.length){
+    const pct=Math.round(qs.score/qdata.length*100);
+    const g=pct>=90?'Excelente!':pct>=70?'Bom trabalho!':pct>=50?'Continua a treinar.':'Revê o material.';
+    c.innerHTML=`<div class="qresult"><div class="sn">${qs.score}/${qdata.length}</div><div class="sl2">${g}</div><div class="sm2">${pct}% de respostas corretas</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+      <button class="btn btn-primary" onclick="restartQ()">Recomeçar quiz</button>
+      <button class="btn btn-outline" onclick="nav('historia')">Voltar ao manual</button>
+    </div></div>`;return;
+  }
+  const q=qdata[qs.cur];const pct=Math.round(qs.cur/qdata.length*100);
+  c.innerHTML=`
+    <div><div class="qpb"><div class="qpf" style="width:${pct}%"></div></div>
+    <div class="qmeta"><span>Pergunta ${qs.cur+1} de ${qdata.length}</span><span>${qs.score} corretas</span></div></div>
+    <div class="qq"><div class="q-num">PERGUNTA ${qs.cur+1}</div><div class="q-text">${q.q}</div>${q.sc?`<div class="q-scene">${q.sc}</div>`:''}</div>
+    <div class="qopts">${q.opts.map((o,i)=>`
+      <div class="qo" id="qo${i}" onclick="ansQ(${i})">
+        <span class="ql">${String.fromCharCode(65+i)}</span>${o}
+      </div>`).join('')}</div>
+    <div class="qfb" id="qfb"></div>
+    <div style="margin-top:14px;text-align:right;display:none" id="qnxt">
+      <button class="btn btn-primary" onclick="nextQ()">${qs.cur+1<qdata.length?'Próxima':'Ver resultado'}</button>
+    </div>`;
+}
+function ansQ(i){
+  if(qs.ans)return;qs.ans=true;
+  const q=qdata[qs.cur];
+  document.querySelectorAll('.qo').forEach(o=>o.classList.add('dis'));
+  if(i===q.c){qs.score++;document.getElementById('qo'+i).classList.add('correct');
+    const f=document.getElementById('qfb');f.className='qfb show ok';f.innerHTML='<strong>Correto.</strong> '+q.exp;
+  }else{
+    document.getElementById('qo'+i).classList.add('wrong');
+    document.getElementById('qo'+q.c).classList.add('correct');
+    const f=document.getElementById('qfb');f.className='qfb show bad';f.innerHTML=`<strong>Errado.</strong> ${q.exp}`;
+  }
+  document.getElementById('qnxt').style.display='block';
+}
+function nextQ(){qs.cur++;qs.ans=false;renderQ();}
+function restartQ(){qs={cur:0,score:0,ans:false};renderQ();}
+renderQ();
+
+// ── HERO VIDEO ──
+function playHeroVideo(){
+  const iframe=document.getElementById('heroVideoIframe');
+  const thumb=document.getElementById('heroVideoThumb');
+  if(iframe.style.display==='none'){
+    iframe.src='https://www.youtube.com/embed/cGKzvl90BOw?autoplay=1&rel=0';
+    iframe.style.display='block';
+    thumb.classList.add('hidden');
+  }
+}
+// ══════════════════════════════════════════════════════════
+// CUSTOM CURSOR
+// ══════════════════════════════════════════════════════════
+(function(){
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  if(!dot||!ring) return;
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px';
+    dot.style.top=my+'px';
+  });
+  function animRing(){
+    rx+=(mx-rx)*0.12;
+    ry+=(my-ry)*0.12;
+    ring.style.left=rx+'px';
+    ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button,.home-card,.nav-item,.part-item,.qo,.dc,.fi,.hist-era,.so-func').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+  });
+})();
+
+// ══════════════════════════════════════════════════════════
+// HOME BACKGROUND CANVAS — improved particle network
+// ══════════════════════════════════════════════════════════
+(function(){
+  const canvas = document.getElementById('home-bg-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let mouseX=0, mouseY=0;
+  document.addEventListener('mousemove',e=>{mouseX=e.clientX-220;mouseY=e.clientY;});
+
+  function resize(){
+    canvas.width  = canvas.offsetWidth  || window.innerWidth-220;
+    canvas.height = canvas.offsetHeight || window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const N = 100;
+  const pts = Array.from({length:N}, () => ({
+    x: Math.random() * (canvas.width||800),
+    y: Math.random() * (canvas.height||600),
+    vx: (Math.random()-.5) * 0.4,
+    vy: (Math.random()-.5) * 0.4,
+    r:  Math.random() * 1.8 + 0.3,
+    a:  Math.random()
+  }));
+
+  function draw(){
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+
+    // mouse repulsion ripple
+    const mg = ctx.createRadialGradient(mouseX,mouseY,0,mouseX,mouseY,180);
+    mg.addColorStop(0,'rgba(232,25,44,0.03)');
+    mg.addColorStop(1,'transparent');
+    ctx.fillStyle=mg; ctx.fillRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle='rgba(232,25,44,0.03)';
+    ctx.lineWidth=1;
+    for(let x=0;x<W;x+=70){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=70){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    // Connection lines
+    for(let i=0;i<N;i++){
+      for(let j=i+1;j<N;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){
+          ctx.strokeStyle=`rgba(232,25,44,${0.2*(1-d/130)})`;
+          ctx.lineWidth=0.5;
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();
+        }
+      }
+      // mouse-connected lines
+      const mdx=pts[i].x-mouseX, mdy=pts[i].y-mouseY;
+      const md=Math.sqrt(mdx*mdx+mdy*mdy);
+      if(md<160){
+        ctx.strokeStyle=`rgba(232,25,44,${0.25*(1-md/160)})`;
+        ctx.lineWidth=0.7;
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(mouseX,mouseY);ctx.stroke();
+      }
+    }
+
+    // Dots
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(232,25,44,${p.a*0.7})`;
+      ctx.fill();
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════════════════════
+// GEODESIC SPHERE — hero canvas (corecrew.org style)
+// ══════════════════════════════════════════════════════════
+(function(){
+  const cv = document.getElementById('hero-sphere');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const SIZE = 520;
+  cv.width = SIZE; cv.height = SIZE;
+  const CX = SIZE/2, CY = SIZE/2, R = 220;
+
+  // Build icosphere vertices
+  const phi = (1+Math.sqrt(5))/2;
+  const baseV = [
+    [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],
+    [0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],
+    [phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
+  ].map(v=>{const l=Math.sqrt(v[0]**2+v[1]**2+v[2]**2);return [v[0]/l,v[1]/l,v[2]/l];});
+
+  const edges3 = [
+    [0,1],[0,5],[0,7],[0,10],[0,11],
+    [1,5],[1,7],[1,8],[1,9],
+    [2,3],[2,4],[2,6],[2,10],[2,11],
+    [3,4],[3,6],[3,8],[3,9],
+    [4,5],[4,9],[4,11],
+    [5,9],[5,11],
+    [6,7],[6,8],[6,10],
+    [7,8],[7,10],
+    [8,9],[10,11]
+  ];
+
+  // Subdivide each edge into 2 for density
+  let verts = [...baseV];
+  const edges = [];
+  const midCache = {};
+  function getMid(a,b){
+    const key=a<b?`${a}-${b}`:`${b}-${a}`;
+    if(midCache[key]) return midCache[key];
+    const va=verts[a], vb=verts[b];
+    const mx=(va[0]+vb[0])/2, my=(va[1]+vb[1])/2, mz=(va[2]+vb[2])/2;
+    const l=Math.sqrt(mx*mx+my*my+mz*mz);
+    verts.push([mx/l,my/l,mz/l]);
+    midCache[key]=verts.length-1;
+    return verts.length-1;
+  }
+  edges3.forEach(([a,b])=>{
+    const m=getMid(a,b);
+    edges.push([a,m],[m,b]);
+  });
+
+  let rotX=0.3, rotY=0, rotZ=0;
+  let vRotX=0.001, vRotY=0.003;
+  let heroMouseX=0, heroMouseY=0;
+  document.addEventListener('mousemove',e=>{
+    const rect = cv.getBoundingClientRect();
+    heroMouseX=(e.clientX-rect.left-CX)/CX;
+    heroMouseY=(e.clientY-rect.top-CY)/CY;
+  });
+
+  function project(v){
+    // rotate Y
+    const cosY=Math.cos(rotY), sinY=Math.sin(rotY);
+    let x=v[0]*cosY+v[2]*sinY, z=-v[0]*sinY+v[2]*cosY, y=v[1];
+    // rotate X
+    const cosX=Math.cos(rotX), sinX=Math.sin(rotX);
+    let ny=y*cosX-z*sinX, nz=y*sinX+z*cosX;
+    y=ny; z=nz;
+    // perspective
+    const fov=2.2, sz=R*fov/(fov+z*0.4);
+    return {sx:CX+x*sz, sy:CY+y*sz, z};
+  }
+
+  function drawSphere(){
+    ctx.clearRect(0,0,SIZE,SIZE);
+
+    // Sort edges by depth
+    const projected = verts.map(v=>project(v));
+
+    edges.forEach(([a,b])=>{
+      const pa=projected[a], pb=projected[b];
+      const depth=(pa.z+pb.z)/2;
+      // fade by depth
+      const t=Math.max(0,Math.min(1,(depth+1)/2));
+      const alpha=0.08+t*0.3;
+      ctx.beginPath();
+      ctx.moveTo(pa.sx,pa.sy);
+      ctx.lineTo(pb.sx,pb.sy);
+      ctx.strokeStyle=`rgba(232,25,44,${alpha})`;
+      ctx.lineWidth=0.8;
+      ctx.stroke();
+    });
+
+    // Draw vertex dots (only "front" hemisphere)
+    projected.forEach(p=>{
+      if(p.z > -0.3){
+        const t=(p.z+1)/2;
+        ctx.beginPath();
+        ctx.arc(p.sx,p.sy,1.2,0,Math.PI*2);
+        ctx.fillStyle=`rgba(232,25,44,${0.1+t*0.5})`;
+        ctx.fill();
+      }
+    });
+
+    // Animate rotation
+    rotY += vRotY + heroMouseX*0.001;
+    rotX += vRotX + heroMouseY*0.0005;
+
+    requestAnimationFrame(drawSphere);
+  }
+  drawSphere();
+})();
+
+// ══════════════════════════════════════════════════════════
+// STAT COUNTER ANIMATION
+// ══════════════════════════════════════════════════════════
+function animateCounters(){
+  document.querySelectorAll('.stat-count').forEach(el=>{
+    const target=parseInt(el.dataset.target,10);
+    let start=0;
+    const dur=1200;
+    const t0=performance.now();
+    function step(now){
+      const p=Math.min((now-t0)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target);
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent=target;
+    }
+    requestAnimationFrame(step);
+  });
+}
+setTimeout(animateCounters, 600);
+
+// ══════════════════════════════════════════════════════════
+// SCROLL REVEAL with IntersectionObserver
+// ══════════════════════════════════════════════════════════
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const delay = e.target.style.animationDelay || '0s';
+        setTimeout(()=>{e.target.classList.add('visible');}, parseFloat(delay)*1000);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  function observeReveal(){
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  }
+  observeReveal();
+  // Re-observe when navigating pages
+  const origNav=window.nav;
+  window.nav=function(id){
+    if(origNav) origNav(id);
+    setTimeout(()=>{
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+    },80);
+  };
+})();
+
+// ══════════════════════════════════════════════════════════
+// CARD MOUSE-SPOTLIGHT effect
+// ══════════════════════════════════════════════════════════
+document.querySelectorAll('.home-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=((e.clientX-rect.left)/rect.width)*100;
+    const y=((e.clientY-rect.top)/rect.height)*100;
+    card.style.setProperty('--mouse-x',x+'%');
+    card.style.setProperty('--mouse-y',y+'%');
+    // Subtle 3D tilt
+    const tiltX=((e.clientY-rect.top)/rect.height-.5)*6;
+    const tiltY=-((e.clientX-rect.left)/rect.width-.5)*6;
+    card.style.transform=`perspective(600px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+  });
+});
+
+// ══════════════════════════════════════════════════════════
+// PAGE TRANSITION on nav (wrap existing nav fn)
+// ══════════════════════════════════════════════════════════
+(function(){
+  const overlay=document.getElementById('page-transition');
+  if(!overlay) return;
+  const origNav=window.nav;
+  window.nav=function(id){
+    overlay.style.transformOrigin='left';
+    overlay.classList.remove('pt-out');
+    overlay.classList.add('pt-in');
+    setTimeout(()=>{
+      if(origNav) origNav(id);
+      overlay.style.transformOrigin='right';
+      overlay.classList.remove('pt-in');
+      overlay.classList.add('pt-out');
+      setTimeout(()=>overlay.classList.remove('pt-out'),400);
+    },300);
+  };
+})();
+
+</script>
+</body>
+</html>
